@@ -353,14 +353,20 @@ class PlayerCubit extends Cubit<PlayerState> {
   }
 
   void _cueAfter(Duration delay, StoryCue cue, int token) {
-    if (cue.action == PartAction.arrive) {
-      // Each waiting object walks to its field spot, one after another.
+    if (cue.action == PartAction.arrive || cue.action == PartAction.leave) {
+      // Arrive: each waiting object walks to its field spot; leave: the
+      // last field objects go home. One after another.
       final nodeId = state.nodeId;
       final story = state.story;
       if (nodeId == null || story == null) return;
-      for (final (i, (part, to)) in story.arrivals(nodeId).indexed) {
+      final arrive = cue.action == PartAction.arrive;
+      final moves = arrive ? story.arrivals(nodeId) : story.departures(nodeId);
+      final stagger = arrive
+          ? AppConstants.arriveStagger
+          : AppConstants.leaveStagger;
+      for (final (i, (part, to)) in moves.indexed) {
         _cueAfter(
-          delay + AppConstants.arriveStagger * i,
+          delay + stagger * i,
           StoryCue(word: cue.word, part: part, action: PartAction.move, to: to),
           token,
         );

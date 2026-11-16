@@ -1,0 +1,462 @@
+{
+  "id": "math_minus",
+  "theme": "subtraction",
+  "section": "math",
+  "hero": "girl",
+  "title": {
+    "vi": "{name} chúc đom đóm ngủ ngon",
+    "en": "{name} Says Good Night to the Fireflies"
+  },
+  "cover": "images/cover.webp",
+  "start": "s1",
+  "math": {
+    "counter": "firefly",
+    "icon": "images/layers/kit_props_firefly_firefly_3.webp",
+    "zero": true,
+    "vars": {
+      "a": [3, 9],
+      "b": [1, 1],
+      "c": "a - b",
+      "d": [1, "c"],
+      "e": "c - d"
+    },
+    "field": [
+      [0.42, 0.4887],
+      [0.485, 0.4887],
+      [0.55, 0.4887],
+      [0.615, 0.4887],
+      [0.68, 0.4887],
+      [0.4525, 0.6287],
+      [0.5175, 0.6287],
+      [0.5825, 0.6287],
+      [0.6475, 0.6287]
+    ],
+    "home": [
+      [0.83, 0.4387],
+      [0.89, 0.4187],
+      [0.94, 0.4687],
+      [0.81, 0.5187],
+      [0.87, 0.4987],
+      [0.93, 0.5387],
+      [0.84, 0.5987],
+      [0.9, 0.6087]
+    ]
+  },
+  "nodes": [
+    {
+      "id": "s1",
+      "type": "scene",
+      "image": "images/s1_porch.webp",
+      "next": "s2",
+      "ambient": "stars",
+      "poses": {
+        "hero": "bed_awake",
+        "lulu": "float"
+      },
+      "counted": {
+        "field": "a"
+      },
+      "text": {
+        "vi": "{name} ngồi ở hiên nhà, đung đưa đôi chân. Trời tối rồi, trăng đã lên. Vù! Lulu bay tới, cười thật tươi. \"Nhìn kìa, các bạn đom đóm đang thắp đèn đấy!\"",
+        "en": "{name} sits on the porch, swinging both feet. It's dark now, and the moon is up. Whoosh! Lulu glides down with a big smile. \"Look, the fireflies are lighting their little lamps!\""
+      },
+      "cues": {
+        "vi": [
+          {"word": "Vù", "part": "lulu", "action": "move", "to": [0.3, 0.33], "at": 0.455},
+          {"word": "cười", "part": "lulu", "action": "pose", "pose": "talk", "at": 0.563},
+          {"word": "Nhìn kìa", "part": "lulu", "action": "pose", "pose": "point", "at": 0.631},
+          {"word": "thắp đèn", "part": "firefly1", "action": "pulse", "at": 0.887}
+        ],
+        "en": [
+          {"word": "Whoosh", "part": "lulu", "action": "move", "to": [0.3, 0.33], "at": 0.454},
+          {"word": "smile", "part": "lulu", "action": "pose", "pose": "talk", "at": 0.681},
+          {"word": "Look", "part": "lulu", "action": "pose", "pose": "point", "at": 0.74},
+          {"word": "lamps", "part": "firefly1", "action": "pulse", "at": 0.96}
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "type": "scene",
+      "image": "images/s2_count.webp",
+      "next": "s3",
+      "ambient": "stars",
+      "poses": {
+        "hero": "bed_awake",
+        "lulu": "point"
+      },
+      "counted": {
+        "field": "a"
+      },
+      "text": {
+        "vi": "Lulu khẽ nói: \"Mình cùng đếm nhé!\" Bé chỉ tay đếm theo từng bạn: {count:a}! Có {a} bạn đom đóm.",
+        "en": "Lulu says softly, \"Let's count them!\" The little one points to each one: {count:a}! {a} fireflies."
+      },
+      "cues": {
+        "vi": [
+          {"word": "khẽ nói", "part": "lulu", "action": "pose", "pose": "talk", "at": 0.08},
+          {"word": "chỉ tay", "part": "hero", "action": "pose", "pose": "bed_point", "at": 0.638}
+        ],
+        "en": [
+          {"word": "softly", "part": "lulu", "action": "pose", "pose": "talk", "at": 0.148},
+          {"word": "points", "part": "hero", "action": "pose", "pose": "bed_point", "at": 0.74}
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "type": "scene",
+      "image": "images/s3_fly_home.webp",
+      "next": "c1",
+      "ambient": "stars",
+      "poses": {
+        "hero": "bed_point",
+        "lulu": "float"
+      },
+      "counted": {
+        "field": "a",
+        "leave": "b"
+      },
+      "text": {
+        "vi": "Nhà của bạn đom đóm ở trong bụi cây kia. Nhấp nháy, nhấp nháy! {b} bạn chúc ngủ ngon, rồi bay về nhà. Bé vẫy tay: \"Tạm biệt!\"",
+        "en": "The fireflies live in the big bush. Blink, blink! Time for {b} of them to fly home. The little one waves, \"Bye-bye!\""
+      },
+      "cues": {
+        "vi": [
+          {"word": "bụi cây", "part": "lulu", "action": "pose", "pose": "point", "at": 0.447},
+          {"word": "Nhấp nháy", "part": "firefly1", "action": "pulse", "at": 0.706},
+          {"word": "bay về nhà", "part": "firefly", "action": "leave", "at": 0.34},
+          {"word": "vẫy tay", "part": "hero", "action": "pose", "pose": "bed_wave", "at": 0.605}
+        ],
+        "en": [
+          {"word": "bush", "part": "lulu", "action": "pose", "pose": "point", "at": 0.375},
+          {"word": "Blink", "part": "firefly1", "action": "pulse", "at": 0.528},
+          {"word": "fly home", "part": "firefly", "action": "leave", "at": 0.172},
+          {"word": "waves", "part": "hero", "action": "pose", "pose": "bed_wave", "at": 0.641}
+        ]
+      }
+    },
+    {
+      "id": "c1",
+      "type": "choice",
+      "image": "images/s3_fly_home.webp",
+      "ambient": "stars",
+      "poses": {
+        "hero": "bed_think",
+        "lulu": "talk"
+      },
+      "counted": {
+        "field": "c"
+      },
+      "text": {
+        "vi": "{name} ơi, có {a} bạn đom đóm, {b} bạn bay về nhà rồi. Còn lại mấy bạn đom đóm nhỉ?",
+        "en": "{name}, there were {a} fireflies, and {b} flew home. How many fireflies are left?"
+      },
+      "cues": {
+        "vi": [
+          {"word": "bay về nhà", "part": "lulu", "action": "pose", "pose": "point", "at": 0.083}
+        ],
+        "en": [
+          {"word": "flew home", "part": "lulu", "action": "pose", "pose": "point", "at": 0.0}
+        ]
+      },
+      "options": [
+        {
+          "id": "right",
+          "kind": "kind",
+          "answer": "c",
+          "label": {
+            "vi": "Còn {n} bạn",
+            "en": "{n} left"
+          },
+          "next": "a1"
+        },
+        {
+          "id": "near",
+          "kind": "learn",
+          "answer": "a",
+          "clip": "c1_right",
+          "label": {
+            "vi": "Còn {n} bạn",
+            "en": "{n} left"
+          },
+          "next": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "type": "scene",
+      "image": "images/b1_count.webp",
+      "next": "a1",
+      "offer_rewind_to": "c1",
+      "ambient": "stars",
+      "poses": {
+        "hero": "bed_think",
+        "lulu": "float"
+      },
+      "counted": {
+        "field": "c"
+      },
+      "text": {
+        "vi": "Mình cùng đếm lại nhé! Bạn bay về nhà rồi thì không còn ở đây nữa. Lulu chỉ vào từng bạn còn ở lại: {count:c}! Lulu cười: \"{a} bạn, bay về {b} bạn, còn lại {c} bạn đom đóm.\"",
+        "en": "Let's count again together! The one who flew home isn't here anymore. Lulu points to each one still here: {count:c}! Lulu smiles, \"{a} fireflies, {b} flew home, and {c} are left.\""
+      },
+      "cues": {
+        "vi": [
+          {"word": "đếm lại", "part": "hero", "action": "pose", "pose": "bed_point", "at": 0.08},
+          {"word": "không còn", "part": "lulu", "action": "pose", "pose": "talk", "at": 0.442},
+          {"word": "chỉ", "part": "lulu", "action": "pose", "pose": "point", "at": 0.714},
+          {"word": "cười", "part": "lulu", "action": "pose", "pose": "talk", "at": 0.375}
+        ],
+        "en": [
+          {"word": "count again", "part": "hero", "action": "pose", "pose": "bed_point", "at": 0.037},
+          {"word": "anymore", "part": "lulu", "action": "pose", "pose": "talk", "at": 0.533},
+          {"word": "points", "part": "lulu", "action": "pose", "pose": "point", "at": 0.708},
+          {"word": "smiles", "part": "lulu", "action": "pose", "pose": "talk", "at": 0.34}
+        ]
+      }
+    },
+    {
+      "id": "a1",
+      "type": "scene",
+      "image": "images/a1_left.webp",
+      "next": "n1",
+      "ambient": "stars",
+      "poses": {
+        "hero": "bed_think",
+        "lulu": "float"
+      },
+      "counted": {
+        "field": "c"
+      },
+      "text": {
+        "vi": "{c} bạn đom đóm vẫn còn đây! {count:c}! Bé vỗ tay, Lulu cũng vỗ tay. Các bạn đom đóm bay vòng vòng, nhấp nháy chào {name}.",
+        "en": "{c} fireflies, still here! {count:c}! The little one claps, and Lulu claps too. The fireflies twirl and blink hello to {name}."
+      },
+      "cues": {
+        "vi": [
+          {"word": "vỗ tay", "part": "hero", "action": "pose", "pose": "bed_clap", "at": 0.057},
+          {"word": "cũng", "part": "lulu", "action": "pose", "pose": "clap", "at": 0.228},
+          {"word": "vòng vòng", "part": "firefly1", "action": "wiggle", "at": 0.656},
+          {"word": "nhấp nháy", "part": "firefly2", "action": "pulse", "at": 0.81}
+        ],
+        "en": [
+          {"word": "claps", "part": "hero", "action": "pose", "pose": "bed_clap", "at": 0.141},
+          {"word": "too", "part": "lulu", "action": "pose", "pose": "clap", "at": 0.413},
+          {"word": "twirl", "part": "firefly1", "action": "wiggle", "at": 0.694},
+          {"word": "blink", "part": "firefly2", "action": "pulse", "at": 0.806}
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "scene",
+      "image": "images/n1_more_home.webp",
+      "next": "c2",
+      "ambient": "stars",
+      "poses": {
+        "hero": "bed_awake",
+        "lulu": "float"
+      },
+      "counted": {
+        "field": "c",
+        "leave": "d"
+      },
+      "text": {
+        "vi": "Trăng lên cao hơn rồi. Lulu khẽ nói: \"Đom đóm cũng phải đi ngủ.\" Nhấp nháy, nhấp nháy! {d} bạn nữa bay về nhà. Bé vẫy tay: \"Ngủ ngon nhé!\"",
+        "en": "The moon climbs higher. Lulu says softly, \"Fireflies need their sleep too.\" Blink, blink! Time for {d} of them to fly home. The little one waves, \"Good night!\""
+      },
+      "cues": {
+        "vi": [
+          {"word": "khẽ nói", "part": "lulu", "action": "pose", "pose": "whisper", "at": 0.341},
+          {"word": "Nhấp nháy", "part": "firefly1", "action": "pulse", "at": 0.79},
+          {"word": "bay về nhà", "part": "firefly", "action": "leave", "at": 0.132},
+          {"word": "vẫy tay", "part": "hero", "action": "pose", "pose": "bed_wave", "at": 0.431}
+        ],
+        "en": [
+          {"word": "softly", "part": "lulu", "action": "pose", "pose": "whisper", "at": 0.296},
+          {"word": "Blink", "part": "firefly1", "action": "pulse", "at": 0.698},
+          {"word": "fly home", "part": "firefly", "action": "leave", "at": 0.181},
+          {"word": "waves", "part": "hero", "action": "pose", "pose": "bed_wave", "at": 0.682}
+        ]
+      }
+    },
+    {
+      "id": "c2",
+      "type": "choice",
+      "image": "images/n1_more_home.webp",
+      "ambient": "stars",
+      "poses": {
+        "hero": "bed_think",
+        "lulu": "talk"
+      },
+      "counted": {
+        "field": "e"
+      },
+      "text": {
+        "vi": "{name} ơi, có {c} bạn đom đóm, {d} bạn bay về nhà rồi. Còn lại mấy bạn đom đóm nhỉ?",
+        "en": "{name}, there were {c} fireflies, and {d} flew home. How many fireflies are left?"
+      },
+      "cues": {
+        "vi": [
+          {"word": "bay về nhà", "part": "lulu", "action": "pose", "pose": "point", "at": 0.069}
+        ],
+        "en": [
+          {"word": "flew home", "part": "lulu", "action": "pose", "pose": "point", "at": 0.0}
+        ]
+      },
+      "options": [
+        {
+          "id": "right",
+          "kind": "kind",
+          "answer": "e",
+          "clip": "c1_right",
+          "label_zero": {
+            "vi": "Không còn bạn nào",
+            "en": "None left"
+          },
+          "label": {
+            "vi": "Còn {n} bạn",
+            "en": "{n} left"
+          },
+          "next": "d1"
+        },
+        {
+          "id": "near",
+          "kind": "learn",
+          "answer": "near:e",
+          "clip": "c1_right",
+          "label_zero": {
+            "vi": "Không còn bạn nào",
+            "en": "None left"
+          },
+          "label": {
+            "vi": "Còn {n} bạn",
+            "en": "{n} left"
+          },
+          "next": "e1"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "type": "scene",
+      "image": "images/e1_count.webp",
+      "next": "d1",
+      "offer_rewind_to": "c2",
+      "ambient": "stars",
+      "poses": {
+        "hero": "bed_think",
+        "lulu": "float"
+      },
+      "counted": {
+        "field": "e"
+      },
+      "text": {
+        "vi": "Mình cùng đếm lại nhé, thật chậm thôi. Bé nhìn thật kỹ, Lulu đếm những bạn còn ở lại. {count:e}! Lulu nói: \"{c} bạn, bay về {d} bạn, còn lại {e}.\"",
+        "en": "Let's count again together, nice and slow. The little one looks closely, and Lulu counts the ones still here. {count:e}! Lulu says, \"{c} fireflies, {d} flew home, and {e} left.\""
+      },
+      "cues": {
+        "vi": [
+          {"word": "nhìn thật kỹ", "part": "hero", "action": "pose", "pose": "bed_point", "at": 0.503},
+          {"word": "đếm những", "part": "lulu", "action": "pose", "pose": "point", "at": 0.736},
+          {"word": "nói", "part": "lulu", "action": "pose", "pose": "talk", "at": 0.515}
+        ],
+        "en": [
+          {"word": "looks closely", "part": "hero", "action": "pose", "pose": "bed_point", "at": 0.541},
+          {"word": "counts the", "part": "lulu", "action": "pose", "pose": "point", "at": 0.744},
+          {"word": "says", "part": "lulu", "action": "pose", "pose": "talk", "at": 0.389}
+        ]
+      }
+    },
+    {
+      "id": "d1",
+      "type": "scene",
+      "image": "images/d1_left.webp",
+      "next": "d2",
+      "ambient": "stars",
+      "poses": {
+        "hero": "bed_think",
+        "lulu": "float"
+      },
+      "counted": {
+        "field": "e"
+      },
+      "text": {
+        "vi": "Vậy là còn lại {e}. {count:e}! Bé vỗ tay, Lulu cũng vỗ tay. Vườn đêm thật yên, cửa sổ sáng thật ấm.",
+        "en": "So that's {e} left! {count:e}! The little one claps, and Lulu claps too. The garden is calm, and the window glows warm."
+      },
+      "cues": {
+        "vi": [
+          {"word": "vỗ tay", "part": "hero", "action": "pose", "pose": "bed_clap", "at": 0.058},
+          {"word": "cũng", "part": "lulu", "action": "pose", "pose": "clap", "at": 0.245},
+          {"word": "yên", "part": "lulu", "action": "pose", "pose": "glow", "at": 0.639}
+        ],
+        "en": [
+          {"word": "claps", "part": "hero", "action": "pose", "pose": "bed_clap", "at": 0.125},
+          {"word": "too", "part": "lulu", "action": "pose", "pose": "clap", "at": 0.367},
+          {"word": "calm", "part": "lulu", "action": "pose", "pose": "glow", "at": 0.637}
+        ]
+      }
+    },
+    {
+      "id": "d2",
+      "type": "scene",
+      "image": "images/d2_goodnight.webp",
+      "next": "end",
+      "ambient": "stars",
+      "poses": {
+        "hero": "bed_clap",
+        "lulu": "float"
+      },
+      "counted": {
+        "field": "e",
+        "leave": "e"
+      },
+      "text": {
+        "vi": "Oáp! Bé ngáp một cái thật dài. Lulu thì thầm: \"Đom đóm về nhà ngủ hết rồi. Mình cũng đi ngủ thôi.\" Bé vẫy tay chúc khu vườn ngủ ngon.",
+        "en": "Yaaawn! The little one gives a big, long yawn. Lulu whispers, \"All the fireflies are snug at home now. Time for us to go to bed too.\" The little one waves good night to the garden."
+      },
+      "cues": {
+        "vi": [
+          {"word": "Oáp", "part": "hero", "action": "pose", "pose": "bed_yawn", "at": 0.0},
+          {"word": "thì thầm", "part": "lulu", "action": "pose", "pose": "whisper", "at": 0.292},
+          {"word": "Đom đóm", "part": "firefly", "action": "leave", "at": 0.366},
+          {"word": "vẫy tay", "part": "hero", "action": "pose", "pose": "bed_wave", "at": 0.787}
+        ],
+        "en": [
+          {"word": "Yaaawn", "part": "hero", "action": "pose", "pose": "bed_yawn", "at": 0.0},
+          {"word": "whispers", "part": "lulu", "action": "pose", "pose": "whisper", "at": 0.331},
+          {"word": "All the fireflies", "part": "firefly", "action": "leave", "at": 0.391},
+          {"word": "waves", "part": "hero", "action": "pose", "pose": "bed_wave", "at": 0.857}
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "ending",
+      "image": "images/end_asleep.webp",
+      "sticker": "images/sticker.webp",
+      "ambient": "zzz",
+      "ambient_origin": [0.19, 0.46],
+      "poses": {
+        "lulu": "float"
+      },
+      "text": {
+        "vi": "Bé nằm xuống, chăn ấm ôm lấy bé. Lulu tỏa sáng bên giường, như một bạn đom đóm nhỏ. Lulu thì thầm: \"Ngủ ngon nhé, {name}.\"",
+        "en": "The little one snuggles under the warm blanket. Lulu glows softly by the bed, like a little firefly. Lulu whispers, \"Good night, {name}.\""
+      },
+      "cues": {
+        "vi": [
+          {"word": "tỏa sáng", "part": "lulu", "action": "pose", "pose": "glow", "at": 0.362},
+          {"word": "thì thầm", "part": "lulu", "action": "pose", "pose": "whisper", "at": 0.782}
+        ],
+        "en": [
+          {"word": "glows", "part": "lulu", "action": "pose", "pose": "glow", "at": 0.39},
+          {"word": "whispers", "part": "lulu", "action": "pose", "pose": "whisper", "at": 0.834}
+        ]
+      }
+    }
+  ]
+}

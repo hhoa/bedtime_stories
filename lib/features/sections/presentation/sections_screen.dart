@@ -165,6 +165,38 @@ class _Avatar extends StatelessWidget {
 class _Cards extends StatelessWidget {
   const _Cards();
 
+  static const _gapWide = AppSpace.xl;
+  static const _gapTall = AppSpace.lg;
+
+  /// Title strip under the picture: one kidTitle line + vertical padding.
+  static final _titleHeight =
+      AppText.kidTitle.fontSize! * AppText.kidTitle.height! +
+      2 * AppSpace.md +
+      6; // border (3 px each side)
+
+  /// Biggest card whose picture keeps the cover's 4:3 shape, is at most
+  /// [AppConstants.sectionCardMaxWidth] wide, and lets every card fit.
+  static Size _cardSize(BoxConstraints box, bool wide) {
+    final n = StorySection.values.length;
+    final availH = box.maxHeight - AppSpace.xl; // bottom padding
+    double width;
+    double height;
+    if (wide) {
+      width = (box.maxWidth - _gapWide * (n - 1)) / n;
+      height = availH;
+    } else {
+      width = box.maxWidth;
+      height = (availH - _gapTall * (n - 1)) / n;
+    }
+    width = [
+      width,
+      AppConstants.sectionCardMaxWidth,
+      (height - _titleHeight) * AppConstants.sceneAspectRatio,
+    ].reduce((a, b) => a < b ? a : b);
+    width = width.clamp(0, double.infinity);
+    return Size(width, width / AppConstants.sceneAspectRatio + _titleHeight);
+  }
+
   @override
   Widget build(BuildContext context) {
     final glowing = context.watch<SectionsCubit>().state;
@@ -172,10 +204,12 @@ class _Cards extends StatelessWidget {
       builder: (context, box) {
         // Side by side when there is room for two landscape cards.
         final wide = box.maxWidth > box.maxHeight;
+        final size = _cardSize(box, wide);
         final cards = [
           for (final (i, section) in StorySection.values.indexed) ...[
-            if (i > 0) const SizedBox(width: AppSpace.xl, height: AppSpace.lg),
-            Expanded(
+            if (i > 0) const SizedBox(width: _gapWide, height: _gapTall),
+            SizedBox.fromSize(
+              size: size,
               child: _SectionCard(
                 section: section,
                 glowing: section == glowing,
@@ -185,15 +219,11 @@ class _Cards extends StatelessWidget {
         ];
         return Padding(
           padding: const EdgeInsets.only(bottom: AppSpace.xl),
-          child: wide
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: cards,
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: cards,
-                ),
+          child: Center(
+            child: wide
+                ? Row(mainAxisSize: MainAxisSize.min, children: cards)
+                : Column(mainAxisSize: MainAxisSize.min, children: cards),
+          ),
         );
       },
     );

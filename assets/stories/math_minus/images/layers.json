@@ -1,0 +1,2572 @@
+{
+ "s1_porch.webp": [
+  {
+   "file": "layers/kit_room_porch.webp"
+  },
+  {
+   "file": "layers/kit_hero_l_side_awake.webp",
+   "kind": "hero",
+   "box": [
+    0.1284,
+    0.43,
+    0.1569,
+    0.33
+   ],
+   "pivot": [
+    0.22,
+    0.76
+   ],
+   "idle": "breathe",
+   "rect": [
+    0.128437,
+    0.43,
+    0.156875,
+    0.33
+   ],
+   "tap": "hop",
+   "poses": {
+    "bed_awake": "layers/kit_hero_l_side_awake.webp",
+    "bed_point": "layers/kit_hero_l_side_point.webp",
+    "bed_think": "layers/kit_hero_l_side_think.webp",
+    "bed_clap": "layers/kit_hero_l_side_clap.webp",
+    "bed_wave": "layers/kit_hero_l_side_wave.webp",
+    "bed_yawn": "layers/kit_hero_l_side_yawn.webp"
+   }
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly9",
+   "box": [
+    0.6214,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.6475,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.621407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly8",
+   "box": [
+    0.5564,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5825,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.556407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly7",
+   "box": [
+    0.4914,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5175,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.491407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly6",
+   "box": [
+    0.4264,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.4525,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.426407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly5",
+   "box": [
+    0.6539,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.68,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.653907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly4",
+   "box": [
+    0.5889,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.615,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.588907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly3",
+   "box": [
+    0.5239,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.55,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.523907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly2",
+   "box": [
+    0.4589,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.485,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.458907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly1",
+   "box": [
+    0.3939,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.42,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.393907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_cover_bush_front_porch.webp",
+   "kind": "cover",
+   "rect": [
+    0.736875,
+    0.285833,
+    0.256875,
+    0.359167
+   ],
+   "pivot": [
+    0.8653,
+    0.4654
+   ]
+  },
+  {
+   "file": "layers/kit_lulu_a_float.webp",
+   "kind": "lulu",
+   "box": [
+    0.4803,
+    0.0569,
+    0.1378,
+    0.187
+   ],
+   "pivot": [
+    0.5501,
+    0.1501
+   ],
+   "idle": "float",
+   "rect": [
+    0.480323,
+    0.056871,
+    0.137813,
+    0.186984
+   ],
+   "tap": "hop",
+   "poses": {
+    "float": "layers/kit_lulu_a_float.webp",
+    "talk": "layers/kit_lulu_a_talk.webp",
+    "glow": "layers/kit_lulu_a_glow.webp",
+    "point": "layers/kit_lulu_a_point.webp",
+    "clap": "layers/kit_lulu_a_clap.webp",
+    "whisper": "layers/kit_lulu_a_whisper.webp"
+   }
+  }
+ ],
+ "s2_count.webp": [
+  {
+   "file": "layers/kit_room_porch.webp"
+  },
+  {
+   "file": "layers/kit_hero_l_side_awake.webp",
+   "kind": "hero",
+   "box": [
+    0.1284,
+    0.43,
+    0.1569,
+    0.33
+   ],
+   "pivot": [
+    0.22,
+    0.76
+   ],
+   "idle": "breathe",
+   "rect": [
+    0.128437,
+    0.43,
+    0.156875,
+    0.33
+   ],
+   "tap": "hop",
+   "poses": {
+    "bed_awake": "layers/kit_hero_l_side_awake.webp",
+    "bed_point": "layers/kit_hero_l_side_point.webp",
+    "bed_think": "layers/kit_hero_l_side_think.webp",
+    "bed_clap": "layers/kit_hero_l_side_clap.webp",
+    "bed_wave": "layers/kit_hero_l_side_wave.webp",
+    "bed_yawn": "layers/kit_hero_l_side_yawn.webp"
+   }
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly9",
+   "box": [
+    0.6214,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.6475,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.621407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly8",
+   "box": [
+    0.5564,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5825,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.556407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly7",
+   "box": [
+    0.4914,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5175,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.491407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly6",
+   "box": [
+    0.4264,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.4525,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.426407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly5",
+   "box": [
+    0.6539,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.68,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.653907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly4",
+   "box": [
+    0.5889,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.615,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.588907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly3",
+   "box": [
+    0.5239,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.55,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.523907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly2",
+   "box": [
+    0.4589,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.485,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.458907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly1",
+   "box": [
+    0.3939,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.42,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.393907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_cover_bush_front_porch.webp",
+   "kind": "cover",
+   "rect": [
+    0.736875,
+    0.285833,
+    0.256875,
+    0.359167
+   ],
+   "pivot": [
+    0.8653,
+    0.4654
+   ]
+  },
+  {
+   "file": "layers/kit_lulu_a_float.webp",
+   "kind": "lulu",
+   "box": [
+    0.2303,
+    0.2369,
+    0.1378,
+    0.187
+   ],
+   "pivot": [
+    0.3001,
+    0.3301
+   ],
+   "idle": "float",
+   "rect": [
+    0.230323,
+    0.236871,
+    0.137813,
+    0.186984
+   ],
+   "tap": "hop",
+   "poses": {
+    "float": "layers/kit_lulu_a_float.webp",
+    "talk": "layers/kit_lulu_a_talk.webp",
+    "glow": "layers/kit_lulu_a_glow.webp",
+    "point": "layers/kit_lulu_a_point.webp",
+    "clap": "layers/kit_lulu_a_clap.webp",
+    "whisper": "layers/kit_lulu_a_whisper.webp"
+   }
+  }
+ ],
+ "s3_fly_home.webp": [
+  {
+   "file": "layers/kit_room_porch.webp"
+  },
+  {
+   "file": "layers/kit_hero_l_side_point.webp",
+   "kind": "hero",
+   "box": [
+    0.1284,
+    0.43,
+    0.1569,
+    0.33
+   ],
+   "pivot": [
+    0.22,
+    0.76
+   ],
+   "idle": "breathe",
+   "rect": [
+    0.128437,
+    0.43,
+    0.156875,
+    0.33
+   ],
+   "tap": "hop",
+   "poses": {
+    "bed_awake": "layers/kit_hero_l_side_awake.webp",
+    "bed_point": "layers/kit_hero_l_side_point.webp",
+    "bed_think": "layers/kit_hero_l_side_think.webp",
+    "bed_clap": "layers/kit_hero_l_side_clap.webp",
+    "bed_wave": "layers/kit_hero_l_side_wave.webp",
+    "bed_yawn": "layers/kit_hero_l_side_yawn.webp"
+   }
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly9",
+   "box": [
+    0.6214,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.6475,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.621407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly8",
+   "box": [
+    0.5564,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5825,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.556407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly7",
+   "box": [
+    0.4914,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5175,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.491407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly6",
+   "box": [
+    0.4264,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.4525,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.426407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly5",
+   "box": [
+    0.6539,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.68,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.653907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly4",
+   "box": [
+    0.5889,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.615,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.588907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly3",
+   "box": [
+    0.5239,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.55,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.523907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly2",
+   "box": [
+    0.4589,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.485,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.458907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly1",
+   "box": [
+    0.3939,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.42,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.393907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_cover_bush_front_porch.webp",
+   "kind": "cover",
+   "rect": [
+    0.736875,
+    0.285833,
+    0.256875,
+    0.359167
+   ],
+   "pivot": [
+    0.8653,
+    0.4654
+   ]
+  },
+  {
+   "file": "layers/kit_lulu_a_float.webp",
+   "kind": "lulu",
+   "box": [
+    0.2303,
+    0.2369,
+    0.1378,
+    0.187
+   ],
+   "pivot": [
+    0.3001,
+    0.3301
+   ],
+   "idle": "float",
+   "rect": [
+    0.230323,
+    0.236871,
+    0.137813,
+    0.186984
+   ],
+   "tap": "hop",
+   "poses": {
+    "float": "layers/kit_lulu_a_float.webp",
+    "talk": "layers/kit_lulu_a_talk.webp",
+    "glow": "layers/kit_lulu_a_glow.webp",
+    "point": "layers/kit_lulu_a_point.webp",
+    "clap": "layers/kit_lulu_a_clap.webp",
+    "whisper": "layers/kit_lulu_a_whisper.webp"
+   }
+  }
+ ],
+ "b1_count.webp": [
+  {
+   "file": "layers/kit_room_porch.webp"
+  },
+  {
+   "file": "layers/kit_hero_l_side_think.webp",
+   "kind": "hero",
+   "box": [
+    0.1284,
+    0.43,
+    0.1569,
+    0.33
+   ],
+   "pivot": [
+    0.22,
+    0.76
+   ],
+   "idle": "breathe",
+   "rect": [
+    0.128437,
+    0.43,
+    0.156875,
+    0.33
+   ],
+   "tap": "hop",
+   "poses": {
+    "bed_awake": "layers/kit_hero_l_side_awake.webp",
+    "bed_point": "layers/kit_hero_l_side_point.webp",
+    "bed_think": "layers/kit_hero_l_side_think.webp",
+    "bed_clap": "layers/kit_hero_l_side_clap.webp",
+    "bed_wave": "layers/kit_hero_l_side_wave.webp",
+    "bed_yawn": "layers/kit_hero_l_side_yawn.webp"
+   }
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly9",
+   "box": [
+    0.6214,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.6475,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.621407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly8",
+   "box": [
+    0.5564,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5825,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.556407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly7",
+   "box": [
+    0.4914,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5175,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.491407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly6",
+   "box": [
+    0.4264,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.4525,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.426407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly5",
+   "box": [
+    0.6539,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.68,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.653907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly4",
+   "box": [
+    0.5889,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.615,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.588907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly3",
+   "box": [
+    0.5239,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.55,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.523907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly2",
+   "box": [
+    0.4589,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.485,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.458907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly1",
+   "box": [
+    0.3939,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.42,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.393907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_cover_bush_front_porch.webp",
+   "kind": "cover",
+   "rect": [
+    0.736875,
+    0.285833,
+    0.256875,
+    0.359167
+   ],
+   "pivot": [
+    0.8653,
+    0.4654
+   ]
+  },
+  {
+   "file": "layers/kit_lulu_a_float.webp",
+   "kind": "lulu",
+   "box": [
+    0.2303,
+    0.2369,
+    0.1378,
+    0.187
+   ],
+   "pivot": [
+    0.3001,
+    0.3301
+   ],
+   "idle": "float",
+   "rect": [
+    0.230323,
+    0.236871,
+    0.137813,
+    0.186984
+   ],
+   "tap": "hop",
+   "poses": {
+    "float": "layers/kit_lulu_a_float.webp",
+    "talk": "layers/kit_lulu_a_talk.webp",
+    "glow": "layers/kit_lulu_a_glow.webp",
+    "point": "layers/kit_lulu_a_point.webp",
+    "clap": "layers/kit_lulu_a_clap.webp",
+    "whisper": "layers/kit_lulu_a_whisper.webp"
+   }
+  }
+ ],
+ "a1_left.webp": [
+  {
+   "file": "layers/kit_room_porch.webp"
+  },
+  {
+   "file": "layers/kit_hero_l_side_think.webp",
+   "kind": "hero",
+   "box": [
+    0.1284,
+    0.43,
+    0.1569,
+    0.33
+   ],
+   "pivot": [
+    0.22,
+    0.76
+   ],
+   "idle": "breathe",
+   "rect": [
+    0.128437,
+    0.43,
+    0.156875,
+    0.33
+   ],
+   "tap": "hop",
+   "poses": {
+    "bed_awake": "layers/kit_hero_l_side_awake.webp",
+    "bed_point": "layers/kit_hero_l_side_point.webp",
+    "bed_think": "layers/kit_hero_l_side_think.webp",
+    "bed_clap": "layers/kit_hero_l_side_clap.webp",
+    "bed_wave": "layers/kit_hero_l_side_wave.webp",
+    "bed_yawn": "layers/kit_hero_l_side_yawn.webp"
+   }
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly9",
+   "box": [
+    0.6214,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.6475,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.621407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly8",
+   "box": [
+    0.5564,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5825,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.556407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly7",
+   "box": [
+    0.4914,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5175,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.491407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly6",
+   "box": [
+    0.4264,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.4525,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.426407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly5",
+   "box": [
+    0.6539,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.68,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.653907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly4",
+   "box": [
+    0.5889,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.615,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.588907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly3",
+   "box": [
+    0.5239,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.55,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.523907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly2",
+   "box": [
+    0.4589,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.485,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.458907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly1",
+   "box": [
+    0.3939,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.42,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.393907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_cover_bush_front_porch.webp",
+   "kind": "cover",
+   "rect": [
+    0.736875,
+    0.285833,
+    0.256875,
+    0.359167
+   ],
+   "pivot": [
+    0.8653,
+    0.4654
+   ]
+  },
+  {
+   "file": "layers/kit_lulu_a_float.webp",
+   "kind": "lulu",
+   "box": [
+    0.2303,
+    0.2369,
+    0.1378,
+    0.187
+   ],
+   "pivot": [
+    0.3001,
+    0.3301
+   ],
+   "idle": "float",
+   "rect": [
+    0.230323,
+    0.236871,
+    0.137813,
+    0.186984
+   ],
+   "tap": "hop",
+   "poses": {
+    "float": "layers/kit_lulu_a_float.webp",
+    "talk": "layers/kit_lulu_a_talk.webp",
+    "glow": "layers/kit_lulu_a_glow.webp",
+    "point": "layers/kit_lulu_a_point.webp",
+    "clap": "layers/kit_lulu_a_clap.webp",
+    "whisper": "layers/kit_lulu_a_whisper.webp"
+   }
+  }
+ ],
+ "n1_more_home.webp": [
+  {
+   "file": "layers/kit_room_porch.webp"
+  },
+  {
+   "file": "layers/kit_hero_l_side_awake.webp",
+   "kind": "hero",
+   "box": [
+    0.1284,
+    0.43,
+    0.1569,
+    0.33
+   ],
+   "pivot": [
+    0.22,
+    0.76
+   ],
+   "idle": "breathe",
+   "rect": [
+    0.128437,
+    0.43,
+    0.156875,
+    0.33
+   ],
+   "tap": "hop",
+   "poses": {
+    "bed_awake": "layers/kit_hero_l_side_awake.webp",
+    "bed_point": "layers/kit_hero_l_side_point.webp",
+    "bed_think": "layers/kit_hero_l_side_think.webp",
+    "bed_clap": "layers/kit_hero_l_side_clap.webp",
+    "bed_wave": "layers/kit_hero_l_side_wave.webp",
+    "bed_yawn": "layers/kit_hero_l_side_yawn.webp"
+   }
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly9",
+   "box": [
+    0.6214,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.6475,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.621407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly8",
+   "box": [
+    0.5564,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5825,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.556407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly7",
+   "box": [
+    0.4914,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5175,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.491407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly6",
+   "box": [
+    0.4264,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.4525,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.426407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly5",
+   "box": [
+    0.6539,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.68,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.653907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly4",
+   "box": [
+    0.5889,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.615,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.588907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly3",
+   "box": [
+    0.5239,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.55,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.523907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly2",
+   "box": [
+    0.4589,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.485,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.458907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly1",
+   "box": [
+    0.3939,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.42,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.393907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_cover_bush_front_porch.webp",
+   "kind": "cover",
+   "rect": [
+    0.736875,
+    0.285833,
+    0.256875,
+    0.359167
+   ],
+   "pivot": [
+    0.8653,
+    0.4654
+   ]
+  },
+  {
+   "file": "layers/kit_lulu_a_float.webp",
+   "kind": "lulu",
+   "box": [
+    0.2303,
+    0.2369,
+    0.1378,
+    0.187
+   ],
+   "pivot": [
+    0.3001,
+    0.3301
+   ],
+   "idle": "float",
+   "rect": [
+    0.230323,
+    0.236871,
+    0.137813,
+    0.186984
+   ],
+   "tap": "hop",
+   "poses": {
+    "float": "layers/kit_lulu_a_float.webp",
+    "talk": "layers/kit_lulu_a_talk.webp",
+    "glow": "layers/kit_lulu_a_glow.webp",
+    "point": "layers/kit_lulu_a_point.webp",
+    "clap": "layers/kit_lulu_a_clap.webp",
+    "whisper": "layers/kit_lulu_a_whisper.webp"
+   }
+  }
+ ],
+ "e1_count.webp": [
+  {
+   "file": "layers/kit_room_porch.webp"
+  },
+  {
+   "file": "layers/kit_hero_l_side_think.webp",
+   "kind": "hero",
+   "box": [
+    0.1284,
+    0.43,
+    0.1569,
+    0.33
+   ],
+   "pivot": [
+    0.22,
+    0.76
+   ],
+   "idle": "breathe",
+   "rect": [
+    0.128437,
+    0.43,
+    0.156875,
+    0.33
+   ],
+   "tap": "hop",
+   "poses": {
+    "bed_awake": "layers/kit_hero_l_side_awake.webp",
+    "bed_point": "layers/kit_hero_l_side_point.webp",
+    "bed_think": "layers/kit_hero_l_side_think.webp",
+    "bed_clap": "layers/kit_hero_l_side_clap.webp",
+    "bed_wave": "layers/kit_hero_l_side_wave.webp",
+    "bed_yawn": "layers/kit_hero_l_side_yawn.webp"
+   }
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly9",
+   "box": [
+    0.6214,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.6475,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.621407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly8",
+   "box": [
+    0.5564,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5825,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.556407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly7",
+   "box": [
+    0.4914,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5175,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.491407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly6",
+   "box": [
+    0.4264,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.4525,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.426407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly5",
+   "box": [
+    0.6539,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.68,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.653907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly4",
+   "box": [
+    0.5889,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.615,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.588907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly3",
+   "box": [
+    0.5239,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.55,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.523907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly2",
+   "box": [
+    0.4589,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.485,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.458907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly1",
+   "box": [
+    0.3939,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.42,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.393907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_cover_bush_front_porch.webp",
+   "kind": "cover",
+   "rect": [
+    0.736875,
+    0.285833,
+    0.256875,
+    0.359167
+   ],
+   "pivot": [
+    0.8653,
+    0.4654
+   ]
+  },
+  {
+   "file": "layers/kit_lulu_a_float.webp",
+   "kind": "lulu",
+   "box": [
+    0.2303,
+    0.2369,
+    0.1378,
+    0.187
+   ],
+   "pivot": [
+    0.3001,
+    0.3301
+   ],
+   "idle": "float",
+   "rect": [
+    0.230323,
+    0.236871,
+    0.137813,
+    0.186984
+   ],
+   "tap": "hop",
+   "poses": {
+    "float": "layers/kit_lulu_a_float.webp",
+    "talk": "layers/kit_lulu_a_talk.webp",
+    "glow": "layers/kit_lulu_a_glow.webp",
+    "point": "layers/kit_lulu_a_point.webp",
+    "clap": "layers/kit_lulu_a_clap.webp",
+    "whisper": "layers/kit_lulu_a_whisper.webp"
+   }
+  }
+ ],
+ "d1_left.webp": [
+  {
+   "file": "layers/kit_room_porch.webp"
+  },
+  {
+   "file": "layers/kit_hero_l_side_think.webp",
+   "kind": "hero",
+   "box": [
+    0.1284,
+    0.43,
+    0.1569,
+    0.33
+   ],
+   "pivot": [
+    0.22,
+    0.76
+   ],
+   "idle": "breathe",
+   "rect": [
+    0.128437,
+    0.43,
+    0.156875,
+    0.33
+   ],
+   "tap": "hop",
+   "poses": {
+    "bed_awake": "layers/kit_hero_l_side_awake.webp",
+    "bed_point": "layers/kit_hero_l_side_point.webp",
+    "bed_think": "layers/kit_hero_l_side_think.webp",
+    "bed_clap": "layers/kit_hero_l_side_clap.webp",
+    "bed_wave": "layers/kit_hero_l_side_wave.webp",
+    "bed_yawn": "layers/kit_hero_l_side_yawn.webp"
+   }
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly9",
+   "box": [
+    0.6214,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.6475,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.621407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly8",
+   "box": [
+    0.5564,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5825,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.556407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly7",
+   "box": [
+    0.4914,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5175,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.491407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly6",
+   "box": [
+    0.4264,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.4525,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.426407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly5",
+   "box": [
+    0.6539,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.68,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.653907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly4",
+   "box": [
+    0.5889,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.615,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.588907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly3",
+   "box": [
+    0.5239,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.55,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.523907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly2",
+   "box": [
+    0.4589,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.485,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.458907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly1",
+   "box": [
+    0.3939,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.42,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.393907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_cover_bush_front_porch.webp",
+   "kind": "cover",
+   "rect": [
+    0.736875,
+    0.285833,
+    0.256875,
+    0.359167
+   ],
+   "pivot": [
+    0.8653,
+    0.4654
+   ]
+  },
+  {
+   "file": "layers/kit_lulu_a_float.webp",
+   "kind": "lulu",
+   "box": [
+    0.2303,
+    0.2369,
+    0.1378,
+    0.187
+   ],
+   "pivot": [
+    0.3001,
+    0.3301
+   ],
+   "idle": "float",
+   "rect": [
+    0.230323,
+    0.236871,
+    0.137813,
+    0.186984
+   ],
+   "tap": "hop",
+   "poses": {
+    "float": "layers/kit_lulu_a_float.webp",
+    "talk": "layers/kit_lulu_a_talk.webp",
+    "glow": "layers/kit_lulu_a_glow.webp",
+    "point": "layers/kit_lulu_a_point.webp",
+    "clap": "layers/kit_lulu_a_clap.webp",
+    "whisper": "layers/kit_lulu_a_whisper.webp"
+   }
+  }
+ ],
+ "d2_goodnight.webp": [
+  {
+   "file": "layers/kit_room_porch.webp"
+  },
+  {
+   "file": "layers/kit_hero_l_side_clap.webp",
+   "kind": "hero",
+   "box": [
+    0.1284,
+    0.43,
+    0.1569,
+    0.33
+   ],
+   "pivot": [
+    0.22,
+    0.76
+   ],
+   "idle": "breathe",
+   "rect": [
+    0.128437,
+    0.43,
+    0.156875,
+    0.33
+   ],
+   "tap": "hop",
+   "poses": {
+    "bed_awake": "layers/kit_hero_l_side_awake.webp",
+    "bed_point": "layers/kit_hero_l_side_point.webp",
+    "bed_think": "layers/kit_hero_l_side_think.webp",
+    "bed_clap": "layers/kit_hero_l_side_clap.webp",
+    "bed_wave": "layers/kit_hero_l_side_wave.webp",
+    "bed_yawn": "layers/kit_hero_l_side_yawn.webp"
+   }
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly9",
+   "box": [
+    0.6214,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.6475,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.621407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly8",
+   "box": [
+    0.5564,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5825,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.556407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly7",
+   "box": [
+    0.4914,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.5175,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.491407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly6",
+   "box": [
+    0.4264,
+    0.5527,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.4525,
+    0.6287
+   ],
+   "idle": "glow",
+   "rect": [
+    0.426407,
+    0.552679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly5",
+   "box": [
+    0.6539,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.68,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.653907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly4",
+   "box": [
+    0.5889,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.615,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.588907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly3",
+   "box": [
+    0.5239,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.55,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.523907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly2",
+   "box": [
+    0.4589,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.485,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.458907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_props_firefly_firefly_3.webp",
+   "kind": "firefly1",
+   "box": [
+    0.3939,
+    0.4127,
+    0.0491,
+    0.076
+   ],
+   "pivot": [
+    0.42,
+    0.4887
+   ],
+   "idle": "glow",
+   "rect": [
+    0.393907,
+    0.412679,
+    0.049125,
+    0.076
+   ],
+   "tap": "wiggle"
+  },
+  {
+   "file": "layers/kit_cover_bush_front_porch.webp",
+   "kind": "cover",
+   "rect": [
+    0.736875,
+    0.285833,
+    0.256875,
+    0.359167
+   ],
+   "pivot": [
+    0.8653,
+    0.4654
+   ]
+  },
+  {
+   "file": "layers/kit_lulu_a_float.webp",
+   "kind": "lulu",
+   "box": [
+    0.2303,
+    0.2369,
+    0.1378,
+    0.187
+   ],
+   "pivot": [
+    0.3001,
+    0.3301
+   ],
+   "idle": "float",
+   "rect": [
+    0.230323,
+    0.236871,
+    0.137813,
+    0.186984
+   ],
+   "tap": "hop",
+   "poses": {
+    "float": "layers/kit_lulu_a_float.webp",
+    "talk": "layers/kit_lulu_a_talk.webp",
+    "glow": "layers/kit_lulu_a_glow.webp",
+    "point": "layers/kit_lulu_a_point.webp",
+    "clap": "layers/kit_lulu_a_clap.webp",
+    "whisper": "layers/kit_lulu_a_whisper.webp"
+   }
+  }
+ ],
+ "end_asleep.webp": [
+  {
+   "file": "layers/kit_room_night.webp"
+  },
+  {
+   "file": "layers/kit_hero_b_asleep.webp",
+   "kind": "hero",
+   "box": [
+    0.1396,
+    0.3701,
+    0.2913,
+    0.2049
+   ],
+   "pivot": [
+    0.29,
+    0.575
+   ],
+   "idle": "breathe",
+   "rect": [
+    0.139597,
+    0.370142,
+    0.291275,
+    0.204858
+   ]
+  },
+  {
+   "file": "layers/kit_props_blanket_lump.webp",
+   "kind": "blanket",
+   "box": [
+    0.2553,
+    0.4049,
+    0.3329,
+    0.2051
+   ],
+   "pivot": [
+    0.425,
+    0.61
+   ],
+   "idle": "none",
+   "rect": [
+    0.25535,
+    0.40486,
+    0.332865,
+    0.20514
+   ]
+  },
+  {
+   "file": "layers/kit_lulu_a_float.webp",
+   "kind": "lulu",
+   "box": [
+    0.3213,
+    0.1761,
+    0.1557,
+    0.2113
+   ],
+   "pivot": [
+    0.4001,
+    0.2814
+   ],
+   "idle": "float",
+   "rect": [
+    0.321265,
+    0.176064,
+    0.155728,
+    0.211292
+   ],
+   "tap": "hop",
+   "poses": {
+    "float": "layers/kit_lulu_a_float.webp",
+    "talk": "layers/kit_lulu_a_talk.webp",
+    "glow": "layers/kit_lulu_a_glow.webp",
+    "point": "layers/kit_lulu_a_point.webp",
+    "clap": "layers/kit_lulu_a_clap.webp",
+    "whisper": "layers/kit_lulu_a_whisper.webp"
+   }
+  }
+ ]
+}

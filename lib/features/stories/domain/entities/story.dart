@@ -73,23 +73,28 @@ enum PartIdle { breathe, float, sway, glow, none }
 /// [pose] and [move] are cue-only: switch to another pose picture, or
 /// travel to a new spot, and hold until the next node. [arrive] (math
 /// stories, part = the counter) sends every waiting object to its field
-/// spot, one after another.
+/// spot, one after another; [leave] sends the node's leaving objects (the
+/// highest-numbered first) to the story's home spots.
 enum PartAction {
   hop,
   wiggle,
   pulse,
   pose,
   move,
-  arrive;
+  arrive,
+  leave;
 
-  /// Can be a layer's `tap` reaction (pose, move, arrive need cue data).
-  bool get isTapReaction => this != pose && this != move && this != arrive;
+  /// Can be a layer's `tap` reaction (pose, move, arrive, leave need cue
+  /// data).
+  bool get isTapReaction =>
+      this != pose && this != move && this != arrive && this != leave;
 }
 
 /// Math stories: which counted objects a node shows. Objects 1…[field] stand
 /// on their field spots, the next [wait] on the waiting spots; the rest are
-/// hidden. Both are expressions over the story's numbers.
-typedef Counted = ({String field, String? wait});
+/// hidden. On a `leave` cue the last [leave] of the field objects go home.
+/// All are expressions over the story's numbers.
+typedef Counted = ({String field, String? wait, String? leave});
 
 /// Pose name of a layer's own picture ([SceneLayer.asset]).
 const defaultPose = 'default';
@@ -261,6 +266,14 @@ abstract class ChoiceOption with _$ChoiceOption {
     /// The number this card stands for in this play (math stories): the
     /// card draws that many objects, `{n}` in the label says it.
     int? count,
+
+    /// Clip base of the label (default `<node>_<option>`): another option's,
+    /// to reuse its recording when the labels are the same text.
+    String? clip,
+
+    /// Math stories with `zero`: the label when [count] is 0 (clip
+    /// `<clip base>_zero`), e.g. "Không còn bạn nào" for "Còn {n} bạn".
+    String? labelZero,
   }) = _ChoiceOption;
 }
 
@@ -386,7 +399,12 @@ abstract class Story with _$Story {
   ) {
     if (answer == null) return null;
     if (answer.startsWith('near:')) {
-      return nearMiss(evalMath(answer.substring(5), values), spec.max, random);
+      return nearMiss(
+        evalMath(answer.substring(5), values),
+        spec.max,
+        random,
+        min: spec.minAnswer,
+      );
     }
     return evalMath(answer, values);
   }
@@ -396,8 +414,10 @@ abstract class Story with _$Story {
       values.isEmpty ? text : spellNumbers(text, language, values);
 
   /// An option's label as shown (its `{n}` = the card's number).
-  String optionLabel(ChoiceOption option) =>
-      spellNumbers(option.label, language, {...values, 'n': ?option.count});
+  String optionLabel(ChoiceOption option) => switch (option) {
+    ChoiceOption(count: 0, :final labelZero?) => labelZero,
+    _ => spellNumbers(option.label, language, {...values, 'n': ?option.count}),
+  };
 
   /// Math stories: where each counted object of [nodeId] starts (part kind →
   /// spot), null = hidden. Empty when the node has no `counted`.
@@ -433,6 +453,22 @@ abstract class Story with _$Story {
     ];
   }
 
+  /// Math stories: the objects of [nodeId] that go home on a `leave` cue,
+  /// highest number first, each with its home spot, in order.
+  List<(String, CanvasPoint)> departures(String nodeId) {
+    final spec = math;
+    final counted = nodes[nodeId]?.counted;
+    final leaveExpr = counted?.leave;
+    if (spec == null || counted == null || leaveExpr == null) return const [];
+    final field = evalMath(counted.field, values);
+    final leave = evalMath(leaveExpr, values);
+    return [
+      for (var i = 0; i < leave && i < spec.home.length; i++)
+        if (field - i >= 1 && field - i <= spec.max)
+          (spec.part(field - i), spec.home[i]),
+    ];
+  }
+
   /// The story's sticker (from its ending node).
   String? get stickerAsset {
     for (final node in nodes.values) {
@@ -450,18 +486,24 @@ abstract class Story with _$Story {
   List<NarrationPart> optionNarration(String nodeId, String optionId) {
     final node = nodes[nodeId]! as ChoiceNode;
     final option = node.options.firstWhere((o) => o.id == optionId);
-    return _narration(option.label, '${nodeId}_$optionId', {
-      ...values,
-      'n': ?option.count,
-    });
+    final base = option.clip ?? '${nodeId}_$optionId';
+    if (option case ChoiceOption(count: 0, :final labelZero?)) {
+      return _narration(labelZero, '${base}_zero');
+    }
+    return _narration(option.label, base, {...values, 'n': ?option.count});
   }
 
   /// Every narration clip in the story, each once (math stories: plus
   /// every number clip a play can use).
   List<String> get clipPaths => {
     for (final id in nodes.keys) ...nodeClips(id),
+    for (final MapEntry(key: id, value: node) in nodes.entries)
+      if (node is ChoiceNode)
+        for (final o in node.options)
+          if (o.labelZero case final zero?)
+            ..._clips(_narration(zero, '${o.clip ?? '${id}_${o.id}'}_zero')),
     if (math case final spec?)
-      for (var n = 1; n <= spec.max; n++) numberClip(n),
+      for (var n = spec.minAnswer; n <= spec.max; n++) numberClip(n),
   }.toList();
 
   /// The UI clip that says [n] in this story's language.
@@ -554,7 +596,8 @@ abstract class Story with _$Story {
           out.add(const NamePart());
         case NumberToken(:final variable):
           final n = vals[variable];
-          if (n != null && n >= 1 && n <= maxSpokenNumber) {
+          final min = math?.minAnswer ?? 1;
+          if (n != null && n >= min && n <= maxSpokenNumber) {
             out.add(ClipPart(numberClip(n)));
           }
         case CountToken(:final variable, :final pose):

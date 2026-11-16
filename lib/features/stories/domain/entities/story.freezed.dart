@@ -870,7 +870,11 @@ mixin _$ChoiceOption {
 /// (one more or one less). Resolved into [count] for each play.
  String? get answer;/// The number this card stands for in this play (math stories): the
 /// card draws that many objects, `{n}` in the label says it.
- int? get count;
+ int? get count;/// Clip base of the label (default `<node>_<option>`): another option's,
+/// to reuse its recording when the labels are the same text.
+ String? get clip;/// Math stories with `zero`: the label when [count] is 0 (clip
+/// `<clip base>_zero`), e.g. "Không còn bạn nào" for "Còn {n} bạn".
+ String? get labelZero;
 /// Create a copy of ChoiceOption
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -881,16 +885,16 @@ $ChoiceOptionCopyWith<ChoiceOption> get copyWith => _$ChoiceOptionCopyWithImpl<C
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChoiceOption&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.iconAsset, iconAsset) || other.iconAsset == iconAsset)&&(identical(other.label, label) || other.label == label)&&(identical(other.nextId, nextId) || other.nextId == nextId)&&(identical(other.answer, answer) || other.answer == answer)&&(identical(other.count, count) || other.count == count));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChoiceOption&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.iconAsset, iconAsset) || other.iconAsset == iconAsset)&&(identical(other.label, label) || other.label == label)&&(identical(other.nextId, nextId) || other.nextId == nextId)&&(identical(other.answer, answer) || other.answer == answer)&&(identical(other.count, count) || other.count == count)&&(identical(other.clip, clip) || other.clip == clip)&&(identical(other.labelZero, labelZero) || other.labelZero == labelZero));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,kind,iconAsset,label,nextId,answer,count);
+int get hashCode => Object.hash(runtimeType,id,kind,iconAsset,label,nextId,answer,count,clip,labelZero);
 
 @override
 String toString() {
-  return 'ChoiceOption(id: $id, kind: $kind, iconAsset: $iconAsset, label: $label, nextId: $nextId, answer: $answer, count: $count)';
+  return 'ChoiceOption(id: $id, kind: $kind, iconAsset: $iconAsset, label: $label, nextId: $nextId, answer: $answer, count: $count, clip: $clip, labelZero: $labelZero)';
 }
 
 
@@ -901,7 +905,7 @@ abstract mixin class $ChoiceOptionCopyWith<$Res>  {
   factory $ChoiceOptionCopyWith(ChoiceOption value, $Res Function(ChoiceOption) _then) = _$ChoiceOptionCopyWithImpl;
 @useResult
 $Res call({
- String id, ChoiceKind kind, String iconAsset, String label, String nextId, String? answer, int? count
+ String id, ChoiceKind kind, String iconAsset, String label, String nextId, String? answer, int? count, String? clip, String? labelZero
 });
 
 
@@ -918,7 +922,7 @@ class _$ChoiceOptionCopyWithImpl<$Res>
 
 /// Create a copy of ChoiceOption
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? iconAsset = null,Object? label = null,Object? nextId = null,Object? answer = freezed,Object? count = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? iconAsset = null,Object? label = null,Object? nextId = null,Object? answer = freezed,Object? count = freezed,Object? clip = freezed,Object? labelZero = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -927,7 +931,9 @@ as String,label: null == label ? _self.label : label // ignore: cast_nullable_to
 as String,nextId: null == nextId ? _self.nextId : nextId // ignore: cast_nullable_to_non_nullable
 as String,answer: freezed == answer ? _self.answer : answer // ignore: cast_nullable_to_non_nullable
 as String?,count: freezed == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,clip: freezed == clip ? _self.clip : clip // ignore: cast_nullable_to_non_nullable
+as String?,labelZero: freezed == labelZero ? _self.labelZero : labelZero // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -1012,10 +1018,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  ChoiceKind kind,  String iconAsset,  String label,  String nextId,  String? answer,  int? count)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  ChoiceKind kind,  String iconAsset,  String label,  String nextId,  String? answer,  int? count,  String? clip,  String? labelZero)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ChoiceOption() when $default != null:
-return $default(_that.id,_that.kind,_that.iconAsset,_that.label,_that.nextId,_that.answer,_that.count);case _:
+return $default(_that.id,_that.kind,_that.iconAsset,_that.label,_that.nextId,_that.answer,_that.count,_that.clip,_that.labelZero);case _:
   return orElse();
 
 }
@@ -1033,10 +1039,10 @@ return $default(_that.id,_that.kind,_that.iconAsset,_that.label,_that.nextId,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  ChoiceKind kind,  String iconAsset,  String label,  String nextId,  String? answer,  int? count)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  ChoiceKind kind,  String iconAsset,  String label,  String nextId,  String? answer,  int? count,  String? clip,  String? labelZero)  $default,) {final _that = this;
 switch (_that) {
 case _ChoiceOption():
-return $default(_that.id,_that.kind,_that.iconAsset,_that.label,_that.nextId,_that.answer,_that.count);case _:
+return $default(_that.id,_that.kind,_that.iconAsset,_that.label,_that.nextId,_that.answer,_that.count,_that.clip,_that.labelZero);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1053,10 +1059,10 @@ return $default(_that.id,_that.kind,_that.iconAsset,_that.label,_that.nextId,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  ChoiceKind kind,  String iconAsset,  String label,  String nextId,  String? answer,  int? count)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  ChoiceKind kind,  String iconAsset,  String label,  String nextId,  String? answer,  int? count,  String? clip,  String? labelZero)?  $default,) {final _that = this;
 switch (_that) {
 case _ChoiceOption() when $default != null:
-return $default(_that.id,_that.kind,_that.iconAsset,_that.label,_that.nextId,_that.answer,_that.count);case _:
+return $default(_that.id,_that.kind,_that.iconAsset,_that.label,_that.nextId,_that.answer,_that.count,_that.clip,_that.labelZero);case _:
   return null;
 
 }
@@ -1068,7 +1074,7 @@ return $default(_that.id,_that.kind,_that.iconAsset,_that.label,_that.nextId,_th
 
 
 class _ChoiceOption implements ChoiceOption {
-  const _ChoiceOption({required this.id, required this.kind, required this.iconAsset, required this.label, required this.nextId, this.answer, this.count});
+  const _ChoiceOption({required this.id, required this.kind, required this.iconAsset, required this.label, required this.nextId, this.answer, this.count, this.clip, this.labelZero});
   
 
 @override final  String id;
@@ -1082,6 +1088,12 @@ class _ChoiceOption implements ChoiceOption {
 /// The number this card stands for in this play (math stories): the
 /// card draws that many objects, `{n}` in the label says it.
 @override final  int? count;
+/// Clip base of the label (default `<node>_<option>`): another option's,
+/// to reuse its recording when the labels are the same text.
+@override final  String? clip;
+/// Math stories with `zero`: the label when [count] is 0 (clip
+/// `<clip base>_zero`), e.g. "Không còn bạn nào" for "Còn {n} bạn".
+@override final  String? labelZero;
 
 /// Create a copy of ChoiceOption
 /// with the given fields replaced by the non-null parameter values.
@@ -1093,16 +1105,16 @@ _$ChoiceOptionCopyWith<_ChoiceOption> get copyWith => __$ChoiceOptionCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChoiceOption&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.iconAsset, iconAsset) || other.iconAsset == iconAsset)&&(identical(other.label, label) || other.label == label)&&(identical(other.nextId, nextId) || other.nextId == nextId)&&(identical(other.answer, answer) || other.answer == answer)&&(identical(other.count, count) || other.count == count));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChoiceOption&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.iconAsset, iconAsset) || other.iconAsset == iconAsset)&&(identical(other.label, label) || other.label == label)&&(identical(other.nextId, nextId) || other.nextId == nextId)&&(identical(other.answer, answer) || other.answer == answer)&&(identical(other.count, count) || other.count == count)&&(identical(other.clip, clip) || other.clip == clip)&&(identical(other.labelZero, labelZero) || other.labelZero == labelZero));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,kind,iconAsset,label,nextId,answer,count);
+int get hashCode => Object.hash(runtimeType,id,kind,iconAsset,label,nextId,answer,count,clip,labelZero);
 
 @override
 String toString() {
-  return 'ChoiceOption(id: $id, kind: $kind, iconAsset: $iconAsset, label: $label, nextId: $nextId, answer: $answer, count: $count)';
+  return 'ChoiceOption(id: $id, kind: $kind, iconAsset: $iconAsset, label: $label, nextId: $nextId, answer: $answer, count: $count, clip: $clip, labelZero: $labelZero)';
 }
 
 
@@ -1113,7 +1125,7 @@ abstract mixin class _$ChoiceOptionCopyWith<$Res> implements $ChoiceOptionCopyWi
   factory _$ChoiceOptionCopyWith(_ChoiceOption value, $Res Function(_ChoiceOption) _then) = __$ChoiceOptionCopyWithImpl;
 @override @useResult
 $Res call({
- String id, ChoiceKind kind, String iconAsset, String label, String nextId, String? answer, int? count
+ String id, ChoiceKind kind, String iconAsset, String label, String nextId, String? answer, int? count, String? clip, String? labelZero
 });
 
 
@@ -1130,7 +1142,7 @@ class __$ChoiceOptionCopyWithImpl<$Res>
 
 /// Create a copy of ChoiceOption
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kind = null,Object? iconAsset = null,Object? label = null,Object? nextId = null,Object? answer = freezed,Object? count = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kind = null,Object? iconAsset = null,Object? label = null,Object? nextId = null,Object? answer = freezed,Object? count = freezed,Object? clip = freezed,Object? labelZero = freezed,}) {
   return _then(_ChoiceOption(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -1139,7 +1151,9 @@ as String,label: null == label ? _self.label : label // ignore: cast_nullable_to
 as String,nextId: null == nextId ? _self.nextId : nextId // ignore: cast_nullable_to_non_nullable
 as String,answer: freezed == answer ? _self.answer : answer // ignore: cast_nullable_to_non_nullable
 as String?,count: freezed == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,clip: freezed == clip ? _self.clip : clip // ignore: cast_nullable_to_non_nullable
+as String?,labelZero: freezed == labelZero ? _self.labelZero : labelZero // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -1182,7 +1196,7 @@ abstract mixin class $StoryNodeCopyWith<$Res>  {
   factory $StoryNodeCopyWith(StoryNode value, $Res Function(StoryNode) _then) = _$StoryNodeCopyWithImpl;
 @useResult
 $Res call({
- String id, String imageAsset, String text, Ambient ambient, ({double x, double y})? ambientOrigin, List<StoryCue> cues, Map<String, String> poses, ({String field, String? wait})? counted
+ String id, String imageAsset, String text, Ambient ambient, ({double x, double y})? ambientOrigin, List<StoryCue> cues, Map<String, String> poses, ({String field, String? leave, String? wait})? counted
 });
 
 
@@ -1209,7 +1223,7 @@ as Ambient,ambientOrigin: freezed == ambientOrigin ? _self.ambientOrigin : ambie
 as ({double x, double y})?,cues: null == cues ? _self.cues : cues // ignore: cast_nullable_to_non_nullable
 as List<StoryCue>,poses: null == poses ? _self.poses : poses // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,counted: freezed == counted ? _self.counted : counted // ignore: cast_nullable_to_non_nullable
-as ({String field, String? wait})?,
+as ({String field, String? leave, String? wait})?,
   ));
 }
 

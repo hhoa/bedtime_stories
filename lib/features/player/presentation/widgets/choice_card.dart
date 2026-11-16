@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:bedtime_stories/core/theme/app_colors.dart';
@@ -140,17 +142,30 @@ class CountIcon extends StatelessWidget {
   final int count;
   final double size;
 
-  /// Objects per row: 3 → one row, 4 → 2 + 2, 5 → 3 + 2.
+  /// Objects per row: 0 → none (digit only), 3 → one row, 4 → 2 + 2,
+  /// 5 → 3 + 2, 7 → 4 + 3, 9 → 3 + 3 + 3, 10 → 4 + 3 + 3.
   static List<int> rows(int count) => switch (count) {
+    <= 0 => const [],
     <= 3 => [count],
     4 => [2, 2],
-    _ => [(count + 1) ~/ 2, count ~/ 2],
+    <= 8 => [(count + 1) ~/ 2, count ~/ 2],
+    9 => [3, 3, 3],
+    _ => [(count + 2) ~/ 3, (count + 1) ~/ 3, count ~/ 3],
   };
 
   @override
   Widget build(BuildContext context) {
     final layout = rows(count);
-    final object = size * (layout.length == 1 && count <= 2 ? 0.38 : 0.28);
+    final widest = layout.fold(0, max);
+    // Fits the widest row and every row in the space under the digit.
+    final object = layout.isEmpty
+        ? 0.0
+        : size *
+              [
+                if (layout.length == 1 && count <= 2) 0.38 else 0.28,
+                0.8 / widest,
+                0.52 / layout.length,
+              ].reduce(min);
     return Semantics(
       label: '$count',
       child: Container(

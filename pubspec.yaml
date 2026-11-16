@@ -86,6 +86,11 @@ flutter:
     - assets/stories/math_plus/images/layers/
     - assets/stories/math_plus/audio/vi/
     - assets/stories/math_plus/audio/en/
+    - assets/stories/math_minus/
+    - assets/stories/math_minus/images/
+    - assets/stories/math_minus/images/layers/
+    - assets/stories/math_minus/audio/vi/
+    - assets/stories/math_minus/audio/en/
     # Each story adds: assets/stories/<id>/, images/, images/layers/ (if cut),
     # audio/vi/, audio/en/
 

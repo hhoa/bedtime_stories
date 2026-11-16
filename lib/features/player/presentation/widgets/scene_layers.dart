@@ -269,7 +269,7 @@ class _PartLayerState extends State<_PartLayer> with TickerProviderStateMixin {
         } else {
           _move.forward(from: 0);
         }
-      case PartAction.arrive:
+      case PartAction.arrive || PartAction.leave:
         return; // expanded into moves by the player
       case PartAction.hop || PartAction.wiggle || PartAction.pulse:
         if (widget.still) return;
@@ -442,7 +442,11 @@ final class _Motion {
         final p = 1 + 0.14 * sin(pi * t);
         sx *= p;
         sy *= p;
-      case PartAction.pose || PartAction.move || PartAction.arrive || null:
+      case PartAction.pose ||
+          PartAction.move ||
+          PartAction.arrive ||
+          PartAction.leave ||
+          null:
         break;
     }
   }

@@ -1,0 +1,128 @@
+{
+  "hero": "girl",
+  "setting": "a cozy back porch and small garden at night, the same place as in the attached porch picture if one is attached, seen straight from the front: on the LEFT third of the picture a low light-wood porch deck, raised about a small child's knee height above the lawn, its plain straight front edge facing the viewer about three quarters of the way down the picture; behind the deck the house wall in warm peach with one window glowing warm yellow (curtains, nobody inside) and a small warm lamp on the wall up high, left of the window; in the MIDDLE an open soft dark-green lawn in the lower part of the picture and lots of open dark night air above it, nothing standing there; on the RIGHT one big round leafy bush on the lawn: dense deep-green leaves, rounded like a big cushion, about a quarter of the picture wide, its top about four tenths of the way down from the top of the picture, clearly higher than the middle, and its bottom resting on the lawn a little above the bottom edge; the bush has one clean, smooth, rounded outline standing out against the night sky, with no tree shapes, moon or stars touching it or right behind its top, no flowers, no berries; far behind, a few soft dark-blue tree shapes, and a deep blue night sky with a crescent moon high on the right above the bush and a few small stars only in the top third of the sky. Things look the same in every picture: the little firefly is a tiny friendly soft-3D firefly: a small round body in warm amber-brown with a lighter honey-colored tummy, two little round wings on its back in soft milky white (pale and solid, not see-through), two short antennae with round tips, big dark dot eyes and a tiny smile, and a big round tail bulb glowing soft lemon yellow; the light stays on its own tail bulb only: no halo, no glow cloud, no light rays and no sparkles around it. Soft warm light from the window and the wall lamp on the left, cool gentle moonlight on the garden, gentle shadows. No fence, no flowers, no door, no chairs, no flower pots. No numbers, no digits and no text anywhere. The bottom-right corner of the picture is plain grass with nothing important in it",
+  "reference": {
+    "kit": "kit story, math section (docs/kit.md, docs/math.md): no picture per scene, and new numbers every play: the app shows, hides and moves the fireflies per node from story.json 'counted' (field + leave). Two rooms: kit/room_porch.png (NEW Gemini picture, every scene but end) and kit/room_night.png (tidy_toys' kit/room.png, COPIED, end only). Sheets COPIED, never redrawn: hero_b (only asleep used) + lulu_a + props (only blanket_lump used) from tidy_toys; hero_j (bed_awake, bed_point, bed_think, bed_clap) from math_plus. New Gemini sheets: hero_k (bed_wave, bed_yawn; attaches kit/hero_j.png for size and view) and props_firefly (firefly + identical spares firefly_2, firefly_3). Cut by tool/sprite_sheet.py, placed per scene by docs/stories/math_minus/stage.json (tool/stage.py): nine firefly parts (firefly1-firefly9, one shared sprite) in every porch scene at glade_1-glade_9, then the room cover bush_front, then Lulu. Answer cards are drawn by the app from math.icon (images/layers/kit_props_firefly_firefly.webp) N times under a digit (0 = digit only): no icon_* pictures. Only cover and sticker are normal pictures, and they show ONE firefly (no count, no digits). No SVG overlays. New Gemini images: room_porch, hero_k, props_firefly, cover, sticker (5)",
+    "porch room": "kit/room_porch.png: a NEW Gemini picture (attaches kit/room_night.png only for style, light and camera distance). Night, seen straight from the front, 4:3. Left third (x ~0-0.32): low light-wood porch deck, about a small child's knee high, plain straight front edge facing the viewer at about y 0.74 (porch_edge: the hero's seat ~[0.20, 0.74], feet dangling ~[0.20, 0.86]); behind it the warm peach house wall with one warm-yellow lit window (curtains, nobody inside) and a small warm wall lamp up high left of the window; no door, no steps, no chairs, no pots. Middle (x ~0.33-0.78): open dark-green lawn below, open dark air above = the glade (glade_1-5 top row y ~0.52, glade_6-9 bottom row y ~0.66), nothing standing in it. Right (x ~0.76-0.99): the bush. Back: far soft dark-blue tree shapes, deep blue sky, crescent moon high on the right above the bush, a few small stars only in the top third (the app's stars ambient twinkles in the top 45%). Must have NO firefly, glowing dot, speck or sparkle anywhere below the stars (a drawn dot would be counted and would break the 'zero left' picture). Bottom-right corner plain grass (watermark). Spots measured on a --guides still at staging, then copied into story.json math.field / math.home",
+    "bush": "one big round leafy bush on the lawn at the right of the porch room: dense deep-green leaves, rounded like a big cushion, about a quarter of the picture wide (x ~0.76-0.99), top at about y 0.38 (well above the top glade row), base on the lawn at about y 0.80; no flowers, no berries, no face, no glow. Redrawn on top as the cover polygon bush_front (after the fireflies, before Lulu) in every porch scene, so the fireflies sliding to home_1-home_8 (inside its outline) vanish behind its leaves. Same in every porch scene",
+    "window": "porch room: one window in the warm peach house wall behind the deck, glowing warm yellow, curtains, nobody inside; 'the window glows warm' (d1). Bedroom (end): window in the middle of the back wall, dark blue sky, crescent moon",
+    "moon": "crescent moon high on the right of the porch sky, above the bush; same picture in every porch scene (n1 says it climbs higher: not shown, the room is one picture)",
+    "bedroom": "kit/room_night.png = tidy_toys' kit/room.png (copied, use tidy_toys' crop and erase_specks): bed along the back wall on the left, headboard and white pillow at the LEFT end, smooth lavender blanket, lamp on a shelf, window with the crescent moon, round cream rug, door at the right. End only: the hero asleep at on_bed (head ~[0.25, 0.50], the zzz ambient_origin, measured at staging), blanket_lump over her body, Lulu at air_bed",
+    "firefly": "props_firefly firefly: a tiny friendly soft-3D firefly: a small round body in warm amber-brown with a lighter honey-colored tummy, two little round wings on its back in soft milky white (pale and solid, not see-through), two short antennae with round tips, big dark dot eyes and a tiny smile, and a big round tail bulb glowing soft lemon yellow; the light stays on its own tail bulb only: no halo, no glow cloud, no light rays and no sparkles around it. Seen three-quarter, facing the viewer and turned a little to the LEFT (toward the hero), wings up as if hovering. All nine parts (firefly1-firefly9, counting order: top row left to right glade_1-5, then bottom row left to right glade_6-9) are the very same sprite; spares firefly_2 / firefly_3 only for picking the cleanest cut (also math.icon). On stage 0.07 of the picture height (a bit smaller than the hero's head), never below 0.06; idle glow. One state. Per node (numbers change every play: a 3-9, b = 1, c = a - 1, d 1-c, e = c - d 0-7): s1, s2: a fireflies at glade_1.. (already out at s1 start) -> s3: a, the last 1 slides right into the bush (home_1) on 'bay về nhà' / 'fly home' -> c1, b1, a1: c at glade_1..c -> n1: c, the last d slide into the bush on 'bay về nhà' / 'fly home' (all of them when d = c) -> c2, e1, d1: e at glade_1..e (empty glade when e = 0) -> d2: e, all of them slide into the bush on 'Đom đóm' / 'All the fireflies' (nothing when e = 0): the garden ends empty -> end: no fireflies (bedroom). Highest numbers leave first, so the ones staying never move. They never touch each other, the hero or Lulu. Cover: exactly one firefly; sticker: one firefly on a leaf",
+    "blanket": "tidy_toys' props blanket_lump (lavender mound, folded back at the LEFT end): end only, over the asleep hero's body on the bedroom bed",
+    "hero": "girl (tool/image_refs/girl.png): mint-green long-sleeve pajamas with little white stars, barefoot, in every figure. Porch scenes s1-d2: always at porch_edge, front view, sitting on the deck's front edge, legs hanging down, every figure on nothing (math_plus hero_j: bed_awake s1, s2, n1; bed_point s2, s3, b1, e1; bed_think c1, b1, a1, c2, e1, d1; bed_clap a1, d1, d2 start; new hero_k: bed_wave s3, n1, d2; bed_yawn d2). On kit/hero_j.png bed_point points toward the LEFT side of the picture, so the hero part is flipped in every porch scene (as in math_plus) to point right at the fireflies; hero_k's bed_wave is therefore drawn waving with the arm on the LEFT side of the picture (same arm as bed_point), so after the flip she waves toward the bush. End: tidy_toys hero_b asleep (head to the LEFT, on nothing) on the bedroom bed, blanket_lump on top",
+    "lulu": "tidy_toys lulu_a, about the size of a cat; no halo or sparkles drawn around her on the sheet (the app adds them; no sparkles ambient in the porch scenes so nothing looks like an extra firefly). s1: sky [0.62, 0.14] -> air_porch [0.34, 0.36] on 'Vù' / 'Whoosh' (float, talk, point); air_porch from s2 to d2 (float, talk, point, clap, whisper, glow); end: air_bed in the bedroom (float, glow, whisper). Never touches the hero or a firefly; drawn after the bush cover",
+    "light": "soft warm light from the upper left on every sprite (window and wall lamp on the porch's left, lamp in the bedroom), to match the rooms"
+  },
+  "pictures": {
+    "cover": "Night in the garden, crescent moon high on the right. {hero} sits on the front edge of the low wooden porch deck on the left of the picture, facing the viewer, legs hanging down over the edge, bare feet dangling, smiling and pointing toward the middle of the picture. In the middle of the picture, in the open dark air above the lawn, hovers exactly one little firefly: a tiny friendly soft-3D firefly: a small round body in warm amber-brown with a lighter honey-colored tummy, two little round wings on its back in soft milky white (pale and solid, not see-through), two short antennae with round tips, big dark dot eyes and a tiny smile, and a big round tail bulb glowing soft lemon yellow; the light stays on its own tail bulb only: no halo, no glow cloud, no light rays and no sparkles around it, seen three-quarter and turned a little to the LEFT toward the porch, wings up, about two thirds as big as the girl's head. Lulu floats in the air above the porch, to the right of the girl's head and to the left of the firefly, smiling and glowing softly; {hero}, Lulu and the firefly do not touch. The big round leafy bush stands on the lawn on the right, well away from the bottom-right corner, which is plain grass. Only this one firefly in the whole picture: no other fireflies, no glowing dots, no specks of light and no sparkles in the garden or the air. No numbers, no digits and no text anywhere. If a porch picture or a firefly sheet is attached, the porch, the house wall, the lawn, the bush and the firefly look exactly like in them; the firefly sheet shows the same firefly three times, but draw it only once",
+    "sticker": "one little firefly resting on a big rounded green leaf, happy and smiling: a tiny friendly soft-3D firefly: a small round body in warm amber-brown with a lighter honey-colored tummy, two little round wings on its back in soft milky white (pale and solid, not see-through), two short antennae with round tips, big dark dot eyes and a tiny smile, and a big round tail bulb glowing soft lemon yellow; the light stays on its own tail bulb only: no halo, no glow cloud, no light rays and no sparkles around it, seen three-quarter, wings up; one small soft yellow star sits just above its head, touching the round tip of one antenna, so the leaf, the firefly and the star make one sticker shape. Only one firefly. Nothing else: no child, no bunny, no numbers, no text"
+  },
+  "attach": {
+    "cover": [
+      "kit/room_porch.png",
+      "kit/props_firefly.png"
+    ]
+  },
+  "kit": {
+    "rooms": {
+      "porch": {
+        "attach": "kit/room_night.png (the bedroom, copied from tidy_toys: ~/Downloads/story_art/tidy_toys/kit/room.png; only for the style, the light and the camera distance)",
+        "prompt": "Make a new picture of a different place. Nothing from the attached bedroom appears in the new picture: no bed, no pillow, no blanket, no rug, no shelf, no door, no wooden floor. Use the attached bedroom picture only for its soft 3D art style, its warm night lighting and its camera height and distance: a small child sitting here must come out the same size as in the bedroom. Draw a cozy back porch and a small garden at night, seen straight from the front. LEFT third of the picture: a low light-wood porch deck, raised about as high as a small child's knee above the lawn; its plain straight front edge faces the viewer and runs across the left third at about three quarters of the way down the picture, with the plain wooden front side of the deck below it and the lawn in front. No steps, no railing, no chairs, no flower pots, nothing on the deck. Behind the deck stands the house wall in warm peach, filling the left third from the deck up to the top of the picture, with one window glowing warm yellow (soft curtains, nobody inside) and one small warm lamp on the wall up high, left of the window. No door. MIDDLE of the picture: an open soft dark-green lawn in the lower part and lots of open dark night air above it, from the porch to the bush; nothing stands on the lawn or in the air there. RIGHT of the picture: one big round leafy bush standing on the lawn: dense deep-green leaves, rounded like a big cushion, about a quarter of the picture wide, its top about four tenths of the way down from the top of the picture, clearly higher than the middle, and its bottom resting on the lawn a little above the bottom edge; the bush has one clean, smooth, rounded outline standing out against the night sky, with no tree shapes, moon or stars touching it or right behind its top; no flowers, no berries, no face, no glow. The bottom-right corner of the picture is plain grass, below and in front of the bush. BACK: a few soft dark-blue tree shapes far away, low behind the lawn, only left of the bush (none behind it), and a deep blue night sky with a crescent moon high on the right, above the bush, and a few small stars only in the top third of the sky. Soft warm light from the window and the wall lamp on the left, cool gentle moonlight on the garden. Very important: there are no fireflies, no glowing dots, no specks of light, no sparkles and no little stars anywhere in the garden, in the air above the lawn or on the bush. No people, no animals, no fence, no flowers, no toys, no text. Landscape 4:3 picture: keep the porch edge, the open lawn and the whole bush inside the picture, away from the edges.",
+        "shape": "4:3 landscape"
+      },
+      "night": {
+        "from": "tidy_toys/kit/room.png"
+      }
+    },
+    "sheets": {
+      "hero_b": {
+        "from": "tidy_toys/kit/hero_b.png",
+        "who": "hero",
+        "columns": 3,
+        "figures": {
+          "bend_place": "the child stands turned to the right and bends forward a little, both arms reaching forward and down to the right with open empty hands at waist height, nothing in or under the hands, soft careful smile, looking at the hands",
+          "stand_ball": "the child stands turned a little to the right, holding a small ball with wide red and white stripes (like a little beach ball) in both hands in front of the chest, smiling",
+          "throw": "the child stands turned to the right in a big throwing follow-through: one arm stretched forward and up toward the right, the other arm back, one foot forward, excited open-mouth face, both hands open and empty, nothing in the air",
+          "tummy_reach": "the child lies flat on the tummy on the floor, head to the LEFT, one arm stretched far out to the left reaching for something, cheek low, tongue tip out with effort, legs straight behind to the right",
+          "hug_teddy": "the child kneels and hugs a small round light-brown teddy bear with round ears, a peach tummy and muzzle and a little smile, tight against the chest with both arms, eyes closed, cheek on the teddy's head, a big happy smile",
+          "asleep": "the child lies asleep on one side, facing the viewer, head to the LEFT, eyes closed with a peaceful little smile, one hand resting in front of the face, body and legs stretched out to the right, lying on nothing: no pillow, no blanket, no bed"
+        }
+      },
+      "hero_j": {
+        "from": "math_plus/kit/hero_j.png",
+        "who": "hero",
+        "columns": 2,
+        "figures": {
+          "bed_awake": "front view, sitting with legs hanging down, both hands resting on her knees, eyes open wide looking down in front of her, small happy smile",
+          "bed_point": "front view, sitting with legs hanging down, her right arm stretched out toward us and down, index finger pointing at the floor in front of her, mouth open as if counting, other hand on her knee",
+          "bed_think": "front view, sitting with legs hanging down, one finger on her chin, looking down in front of her, gentle thinking smile, other hand on her knee",
+          "bed_clap": "front view, sitting with legs hanging down, clapping her hands in front of her chest, eyes closed, big happy smile"
+        },
+        "note": "IMPORTANT: draw her FROM THE FRONT, never from the side. In every figure we see her face straight on, both eyes, and the whole front of her body, like a photo taken from right in front of her. She is SITTING, as if on the edge of a bed, but do NOT draw any bed, chair, box or floor: she sits on an invisible seat. Her knees are bent at a right angle and point toward us; her two lower legs hang straight down side by side; her bare feet dangle in the air. Her head is tilted down a little: she looks down at the ground in front of her, as if watching small toys on the floor. Same girl and same size in all four figures. Hands hold nothing."
+      },
+      "hero_k": {
+        "who": "hero",
+        "columns": 2,
+        "attach": "kit/hero_j.png (copied from math_plus: the same girl sitting, seen from the front)",
+        "note": "IMPORTANT: draw her FROM THE FRONT, never from the side, exactly like the figures in the second attached sheet (kit/hero_j.png): we see her face straight on, both eyes, and the whole front of her body. She is SITTING, as if on the edge of a bed, but do NOT draw any bed, chair, porch, box or floor: she sits on an invisible seat. Her knees are bent at a right angle and point toward us; her two lower legs hang straight down side by side; her bare feet dangle in the air. She is exactly the same size as in the second attached sheet: the child's head is exactly the same size in every figure, and the same size as there. Same girl in both figures. Hands hold nothing.",
+        "figures": {
+          "bed_wave": "front view, sitting with legs hanging down, the arm on the LEFT side of the picture raised high above her shoulder with the open empty hand waving bye-bye, head turned a little toward that side, a soft happy smile, the other hand resting on her knee",
+          "bed_yawn": "front view, sitting with legs hanging down, a huge sleepy yawn with the mouth wide open, eyes squeezed shut, one loose fist rubbing one eye, the other hand resting on her knee"
+        }
+      },
+      "hero_l": {
+        "who": "hero",
+        "columns": 3,
+        "attach": "cover.png (this story's cover: copy exactly how the girl sits there)",
+        "note": "IMPORTANT: draw her exactly like the girl in the second attached picture (the cover): seen three-quarter from the front, her body and face turned toward the RIGHT side of the picture, SITTING on an edge with her knees bent and pointing to the right, her lower legs hanging down, bare feet dangling. Do NOT draw the porch, any seat, box, floor, grass, Lulu or firefly: she sits on an invisible seat on a plain background. Same girl, same pajamas and exactly the same size in all six figures: the head is the same size in every figure. Figures well apart, whole, not touching. Hands hold nothing. The plain pale warm-grey background goes all the way down to the bottom edge of the picture: no grass, no ground, no green, no fog, no fade. Every figure in BOTH rows is drawn whole down to her bare feet, with empty background below the feet; the bottom row is not cut off or faded.",
+        "figures": {
+          "side_awake": "three-quarter view turned to the right, sitting with legs hanging down, both hands resting on her knees, looking to the right, small happy smile",
+          "side_point": "three-quarter view turned to the right, sitting with legs hanging down, the arm nearest us stretched out to the right, index finger pointing to the right, mouth open as if counting, other hand on her knee (like the cover)",
+          "side_think": "three-quarter view turned to the right, sitting with legs hanging down, one finger on her chin, looking to the right, gentle thinking smile, other hand on her knee",
+          "side_clap": "three-quarter view turned to the right, sitting with legs hanging down, clapping her hands in front of her chest, eyes closed, big happy smile",
+          "side_wave": "three-quarter view turned to the right, sitting with legs hanging down, one arm raised high with the open empty hand waving bye-bye toward the right, soft happy smile, other hand on her knee",
+          "side_yawn": "three-quarter view turned to the right, sitting with legs hanging down, a huge sleepy yawn with the mouth wide open, eyes squeezed shut, one loose fist rubbing one eye, other hand on her knee"
+        }
+      },
+      "lulu_a": {
+        "from": "tidy_toys/kit/lulu_a.png",
+        "who": "lulu",
+        "columns": 3,
+        "figures": {
+          "float": "Lulu floats upright, facing the viewer, relaxed and happy, paws at her sides, ears up",
+          "talk": "Lulu floats turned a little to the left and looks down to the left, one paw raised as if explaining, mouth open in a friendly smile",
+          "glow": "Lulu floats with both arms spread wide and her head lifted, eyes closed in a happy smile, the amber crescent moon on her belly shining bright yellow",
+          "point": "Lulu floats and points one paw clearly down to the right, looking that way, smiling",
+          "clap": "Lulu floats and claps both paws together in front of her chest, laughing, eyes closed",
+          "whisper": "Lulu floats leaning forward to the left, one paw beside her mouth as if whispering, eyes soft and half closed"
+        }
+      },
+      "props": {
+        "from": "tidy_toys/kit/props.png",
+        "who": "props",
+        "columns": 4,
+        "figures": {
+          "toybox_empty": "a rounded wooden toy chest painted soft sky-blue with one yellow star on its front, lid open and tilted up behind it, completely empty inside",
+          "toybox_full": "the same sky-blue toy chest with the yellow star, lid open and tilted up behind it, colorful wooden blocks peeking over its rim",
+          "toybox_closed": "the same sky-blue toy chest with the yellow star, lid closed",
+          "blocks": "five colorful wooden blocks (red, yellow, blue, green, red) lying close together in one low loose cluster, all touching, one leaning on another",
+          "ball": "one small ball with wide red and white stripes, like a little beach ball",
+          "teddy_lying": "a small round light-brown teddy bear with round ears, a peach tummy and muzzle and a little smile, lying on its back with its arms out",
+          "teddy_sitting": "the same light-brown teddy bear sitting up, legs forward, arms at its sides",
+          "blanket_lump": "a long low mound of soft lavender blanket seen from the side, with a few soft folds: the top edge is folded back at the LEFT end, the mound is higher on the left and gets flatter toward the right end where it drapes down; nobody and nothing shows under or out of it"
+        }
+      },
+      "props_firefly": {
+        "who": "props",
+        "columns": 3,
+        "note": "Draw exactly three fireflies in one row, well apart, and nothing else. All three are the very same little firefly, identical in size, colors, pose and angle, like three copies of one picture. Each one is seen three-quarter from the front, slightly from above, facing the viewer and turned a little to the LEFT, wings up as if hovering. Each firefly is small in its cell, with wide empty background all around it. The soft lemon-yellow light stays on its own round tail bulb only: no halo, no glow cloud, no light rays, no sparkles, no stars and no shadow around or under it. No leaves, no grass, no ground.",
+        "figures": {
+          "firefly": "a tiny friendly soft-3D firefly: a small round body in warm amber-brown with a lighter honey-colored tummy, two little round wings on its back in soft milky white (pale and solid, not see-through), two short antennae with round tips, big dark dot eyes and a tiny smile, and a big round tail bulb glowing soft lemon yellow; the light stays on its own tail bulb only: no halo, no glow cloud, no light rays and no sparkles around it, facing the viewer and turned a little to the LEFT, wings up as if hovering",
+          "firefly_2": "a second copy of the very same firefly, identical in size, colors, pose and angle, turned a little to the LEFT (a spare)",
+          "firefly_3": "a third copy of the very same firefly, identical in size, colors, pose and angle, turned a little to the LEFT (a spare)"
+        }
+      }
+    }
+  }
+}

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:bedtime_stories/core/models/child_profile.dart';
 import 'package:bedtime_stories/features/player/presentation/cubit/player_cubit.dart';
 import 'package:bedtime_stories/features/player/presentation/cubit/player_state.dart';
+import 'package:bedtime_stories/features/player/presentation/widgets/choice_card.dart';
 import 'package:bedtime_stories/features/stories/data/models/story_model.dart';
 import 'package:bedtime_stories/features/stories/domain/entities/story.dart';
 
@@ -128,6 +129,58 @@ final class _FirstRandom implements Random {
   double nextDouble() => 0;
   @override
   bool nextBool() => false;
+}
+
+/// Take-away story: a in 2..3, one leaves (c = a - 1), then d in 1..c leave
+/// (e = c - d, may be 0).
+Map<String, dynamic> _minusStory({bool zero = true, int homes = 3}) {
+  final json = _mathStory(
+    vars: {
+      'a': [2, 3],
+      'b': 1,
+      'c': 'a - b',
+      'd': [1, 'c'],
+      'e': 'c - d',
+    },
+    counted: {'field': 'a', 'leave': 'b'},
+    question: 'Có {c} bạn, {d} bạn về nhà. Còn mấy bạn?',
+  );
+  final math = json['math'] as Map<String, dynamic>
+    ..remove('wait')
+    ..['zero'] = zero
+    ..['home'] = [
+      for (var i = 0; i < homes; i++) [0.9, 0.5 + i * 0.1],
+    ];
+  json['math'] = math;
+  final nodes = json['nodes'] as List;
+  (nodes[0] as Map)['text'] = _t('Bay về nhà!');
+  (nodes[0] as Map)['cues'] = {
+    for (final l in ['vi', 'en'])
+      l: [
+        {'word': 'Bay về nhà', 'part': 'sheep', 'action': 'leave'},
+      ],
+  };
+  final c1 = nodes[1] as Map;
+  c1['counted'] = {'field': 'e'};
+  (c1['options'] as List)[0]['answer'] = 'e';
+  (c1['options'] as List)[1]['answer'] = 'near:e';
+  for (final i in [2, 3, 4]) {
+    (nodes[i] as Map)['counted'] = {'field': 'e'};
+  }
+  (nodes[2] as Map)['text'] = _t('Còn lại {e}. {count:e}! Ngủ ngon.');
+  (nodes[3] as Map)['text'] = _t('Còn lại {e}.');
+  (nodes[4] as Map)['text'] = _t('Ngủ ngon.');
+  return json;
+}
+
+/// Picks the last choice.
+final class _LastRandom implements Random {
+  @override
+  int nextInt(int max) => max - 1;
+  @override
+  double nextDouble() => 0.99;
+  @override
+  bool nextBool() => true;
 }
 
 void main() {
@@ -344,5 +397,118 @@ void main() {
         await cubit.close();
       },
     );
+  });
+
+  group('take away (leave, zero)', () {
+    test('near miss may be 0 when the story allows it', () {
+      final random = Random(4);
+      for (var i = 0; i < 30; i++) {
+        expect(nearMiss(0, 5, random, min: 0), 1);
+        expect(nearMiss(1, 5, random, min: 0), anyOf(0, 2));
+      }
+    });
+
+    test('departures: the highest numbers leave first, to the home spots', () {
+      // _LastRandom: a = 3, d = c = 2, e = 0.
+      final story = _parse(_minusStory()).withNumbers(_LastRandom());
+      expect(story.values, {'a': 3, 'b': 1, 'c': 2, 'd': 2, 'e': 0});
+      expect(story.departures('s1'), [('sheep3', (x: 0.9, y: 0.5))]);
+      expect(story.placements('s1')['sheep3'], (x: 0.3, y: 0.8));
+      expect(story.placements('c1')['sheep1'], isNull);
+      final c1 = story.nodes['c1']! as ChoiceNode;
+      final byId = {for (final o in c1.options) o.id: o};
+      expect(byId['right']!.count, 0);
+      expect(byId['near']!.count, 1);
+    });
+
+    test('zero is spoken with num_0 and a count of 0 says nothing', () {
+      final story = _parse(_minusStory()).withNumbers(_LastRandom());
+      const ui = 'assets/audio/ui/vi';
+      expect(story.nodeNarration('b1'), [
+        const ClipPart('b/audio/vi/b1_p0.m4a'),
+        const ClipPart('$ui/num_0.m4a'),
+        const ClipPart('b/audio/vi/b1_p2.m4a'),
+      ]);
+      expect(story.clipPaths, contains('$ui/num_0.m4a'));
+      expect(
+        _parse(_mathStory()).withNumbers(_FirstRandom()).clipPaths,
+        isNot(contains('$ui/num_0.m4a')),
+      );
+    });
+
+    test('label_zero is said for a 0 card; clip reuses a recording', () {
+      final json = _minusStory();
+      final options = ((json['nodes'] as List)[1] as Map)['options'] as List;
+      for (final o in options.cast<Map<String, dynamic>>()) {
+        o['label_zero'] = _t('Không còn bạn nào', 'None left');
+      }
+      (options[1] as Map)['clip'] = 'c1_right';
+      final story = _parse(json).withNumbers(_LastRandom());
+      final c1 = story.nodes['c1']! as ChoiceNode;
+      final byId = {for (final o in c1.options) o.id: o};
+      expect(story.optionLabel(byId['right']!), 'Không còn bạn nào');
+      expect(story.optionNarration('c1', 'right'), [
+        const ClipPart('b/audio/vi/c1_right_zero.m4a'),
+      ]);
+      // near = 1: the right option's pieces around the number.
+      expect(story.optionNarration('c1', 'near'), [
+        const ClipPart('assets/audio/ui/vi/num_1.m4a'),
+        const ClipPart('b/audio/vi/c1_right_p1.m4a'),
+      ]);
+      expect(story.clipPaths, contains('b/audio/vi/c1_right_zero.m4a'));
+      expect(story.clipPaths.where((c) => c.contains('c1_near')), isEmpty);
+
+      (options[1] as Map)['clip'] = 'c1_nope';
+      expect(() => _parse(json), throwsFormatException);
+      (options[1] as Map)
+        ..['clip'] = 'c1_right'
+        ..['label'] = _t('Số {n}', 'Number {n}');
+      expect(() => _parse(json), throwsFormatException);
+    });
+
+    test('rejects a 0 answer without "zero" and too few home spots', () {
+      expect(() => _parse(_minusStory(zero: false)), throwsFormatException);
+      expect(() => _parse(_minusStory(homes: 0)), throwsFormatException);
+    });
+
+    test('player: leave moves the leaving ones home', () async {
+      final cues = <String>[];
+      final cubit = PlayerCubit(
+        repository: FakeStoryRepository({'m': _parse(_minusStory())}),
+        narrator: FakeNarrator()
+          ..clipDuration = const Duration(milliseconds: 5),
+        storyId: 'm',
+        language: AppLanguage.vi,
+        nameVoice: FakeNameVoice(),
+        analytics: FakeAnalytics(),
+        autoAdvanceDelay: Duration.zero,
+        silentSceneDuration: Duration.zero,
+        choiceCelebrateDelay: Duration.zero,
+        choiceOptionGap: Duration.zero,
+        countGap: Duration.zero,
+        random: _LastRandom(),
+      );
+      final sub = cubit.stream.listen((s) {
+        final c = s.cue;
+        if (c != null) cues.add('${c.part}:${c.action.name}:${c.to}');
+      });
+      await cubit.load();
+      await Future<void>.delayed(const Duration(milliseconds: 800));
+      expect(cues.toSet(), {'sheep3:move:(x: 0.9, y: 0.5)'});
+      await sub.cancel();
+      await cubit.close();
+    });
+  });
+
+  group('CountIcon rows', () {
+    test('0 draws no object, 9 fits in three rows of three', () {
+      expect(CountIcon.rows(0), isEmpty);
+      expect(CountIcon.rows(5), [3, 2]);
+      expect(CountIcon.rows(7), [4, 3]);
+      expect(CountIcon.rows(9), [3, 3, 3]);
+      for (var n = 0; n <= 10; n++) {
+        expect(CountIcon.rows(n).fold(0, (a, b) => a + b), n);
+      }
+    });
   });
 }

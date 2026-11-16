@@ -132,8 +132,10 @@ def example_text(text: str, lang: str, values: dict[str, int], n: int | None = N
 
 
 def option_example(story: dict, answer: str, values: dict[str, int]) -> int:
-    """The number an option card says in the example play (near miss: one less, or one more)."""
+    """The number an option card says in the example play (near miss: one less, or one more;
+    never below 1, or 0 when the story's math has "zero": true)."""
     if answer.startswith('near:'):
         right = eval_math(answer[5:], values)
-        return right - 1 if right > 1 else right + 1
+        low = 0 if (story.get('math') or {}).get('zero') else 1
+        return right - 1 if right - 1 >= low else right + 1
     return eval_math(answer, values)

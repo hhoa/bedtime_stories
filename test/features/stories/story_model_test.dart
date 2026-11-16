@@ -149,11 +149,12 @@ void main() {
             for (final h in story.hotspots[node.imageAsset] ?? const []) h.kind,
           };
           for (final cue in node.cues) {
-            // `arrive` names the counted group: its parts are counter1, …
+            // `arrive` / `leave` name the counted group: counter1, …
             final math = story.math;
-            final part = cue.action == PartAction.arrive && math != null
-                ? math.part(1)
-                : cue.part;
+            final group =
+                cue.action == PartAction.arrive ||
+                cue.action == PartAction.leave;
+            final part = group && math != null ? math.part(1) : cue.part;
             expect(kinds, contains(part), reason: '${node.id}: ${cue.part}');
           }
         }

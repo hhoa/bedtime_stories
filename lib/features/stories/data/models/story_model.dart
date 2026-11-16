@@ -24,6 +24,8 @@ final class ChoiceOptionModel {
     required this.label,
     required this.next,
     this.answer,
+    this.clip,
+    this.labelZero,
   });
 
   factory ChoiceOptionModel.fromJson(Map<String, dynamic> json) =>
@@ -39,6 +41,14 @@ final class ChoiceOptionModel {
 
   /// Math stories: `"c"` or `"near:c"` ([ChoiceOption.answer]).
   final String? answer;
+
+  /// Reuse another option's label clips (`"<node>_<option>"`); the labels
+  /// must be the same text in every language ([ChoiceOption.clip]).
+  final String? clip;
+
+  /// Math stories with `zero`: said and shown instead of [label] when the
+  /// card's number is 0 ([ChoiceOption.labelZero]).
+  final LocalText? labelZero;
 
   Map<String, dynamic> toJson() => _$ChoiceOptionModelToJson(this);
 }
@@ -118,7 +128,8 @@ final class StoryNodeModel {
   /// Starting pose per part kind, e.g. `{"hero": "chew"}`.
   final Map<String, String>? poses;
 
-  /// Math stories: `{"field": "a", "wait": "b"}` ([Counted]).
+  /// Math stories: `{"field": "a", "wait": "b"}` or
+  /// `{"field": "a", "leave": "b"}` ([Counted]).
   final Map<String, String>? counted;
 
   Map<String, dynamic> toJson() => _$StoryNodeModelToJson(this);
@@ -192,7 +203,7 @@ final class StoryModel {
           'Node "${n.id}" counted needs "field" and a story "math"',
         );
       }
-      return (field: field, wait: c['wait']);
+      return (field: field, wait: c['wait'], leave: c['leave']);
     }
 
     String asset(String relative) => '$baseDir/$relative';
@@ -310,6 +321,10 @@ final class StoryModel {
                 label: _pick(o.label, language, 'Option "${n.id}.${o.id}"'),
                 nextId: o.next,
                 answer: o.answer,
+                clip: o.clip,
+                labelZero: o.labelZero == null
+                    ? null
+                    : _pick(o.labelZero!, language, 'Option "${n.id}.${o.id}"'),
               ),
           ],
           ambient: ambientOf(n),
@@ -423,6 +438,38 @@ final class StoryModel {
               'Option "${n.id}.${o.id}" says {n} but has no "answer"',
             );
           }
+          if (o.labelZero != null) {
+            final zero = _pick(o.labelZero!, lang, 'Option "${n.id}.${o.id}"');
+            if (spec?.zero != true || o.answer == null) {
+              throw FormatException(
+                'Option "${n.id}.${o.id}": "label_zero" needs a math answer '
+                'and "zero": true',
+              );
+            }
+            if (tokenize(zero).length != 1 || zero.contains(namePlaceholder)) {
+              throw FormatException(
+                'Option "${n.id}.${o.id}": "label_zero" is plain words',
+              );
+            }
+          }
+          if (o.clip case final clip?) {
+            final source = [
+              for (final m in nodes)
+                for (final x in m.options ?? const <ChoiceOptionModel>[])
+                  if ('${m.id}_${x.id}' == clip) x,
+            ];
+            if (source.isEmpty || source.first.clip != null) {
+              throw FormatException(
+                'Option "${n.id}.${o.id}": "clip" "$clip" is not an option '
+                'with its own clips',
+              );
+            }
+            if (_pick(source.first.label, lang, clip) != label) {
+              throw FormatException(
+                'Option "${n.id}.${o.id}": label differs from "$clip" ($lang)',
+              );
+            }
+          }
         }
       }
     }
@@ -438,10 +485,10 @@ final class StoryModel {
           final answer = o.answer;
           if (answer == null) continue;
           final right = evalMath(answer.replaceFirst('near:', ''), draw);
-          if (right < 1 || right > spec.max) {
+          if (right < spec.minAnswer || right > spec.max) {
             throw FormatException(
               'Option "${n.id}.${o.id}": answer can be $right '
-              '(must be 1…${spec.max})',
+              '(must be ${spec.minAnswer}…${spec.max})',
             );
           }
         }
@@ -455,6 +502,17 @@ final class StoryModel {
           throw FormatException(
             'Node "${n.id}" counted can show $total (field holds '
             '${spec.max}, ${spec.wait.length} waiting spots)',
+          );
+        }
+        final leaving = c['leave'] == null ? 0 : evalMath(c['leave']!, draw);
+        final field = evalMath(c['field']!, draw);
+        if (leaving < 0 ||
+            leaving > field ||
+            leaving > spec.home.length ||
+            (!spec.zero && n.type == 'choice' && field < 1)) {
+          throw FormatException(
+            'Node "${n.id}" counted: $leaving of $field can leave '
+            '(${spec.home.length} home spots)',
           );
         }
       }
@@ -646,6 +704,11 @@ MathSpec parseMath(Map<String, dynamic> json, String baseDir) {
       for (final (i, p) in ((json['wait'] as List?) ?? const []).indexed)
         point(p, 'wait[$i]'),
     ],
+    home: [
+      for (final (i, p) in ((json['home'] as List?) ?? const []).indexed)
+        point(p, 'home[$i]'),
+    ],
+    zero: json['zero'] == true,
     iconAsset: icon == null ? null : '$baseDir/$icon',
   );
   spec.allDraws(); // throws on unreadable expressions

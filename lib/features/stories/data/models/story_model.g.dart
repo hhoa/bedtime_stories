@@ -14,6 +14,10 @@ ChoiceOptionModel _$ChoiceOptionModelFromJson(Map<String, dynamic> json) =>
       label: Map<String, String>.from(json['label'] as Map),
       next: json['next'] as String,
       answer: json['answer'] as String?,
+      clip: json['clip'] as String?,
+      labelZero: (json['label_zero'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, e as String),
+      ),
     );
 
 Map<String, dynamic> _$ChoiceOptionModelToJson(ChoiceOptionModel instance) =>
@@ -24,6 +28,8 @@ Map<String, dynamic> _$ChoiceOptionModelToJson(ChoiceOptionModel instance) =>
       'label': instance.label,
       'next': instance.next,
       'answer': instance.answer,
+      'clip': instance.clip,
+      'label_zero': instance.labelZero,
     };
 
 CueModel _$CueModelFromJson(Map<String, dynamic> json) => CueModel(

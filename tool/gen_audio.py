@@ -19,6 +19,7 @@ Files follow the naming the app expects
 
   assets/stories/<id>/audio/<lang>/<nodeId>[_p<i>].m4a              node text / prompt
   assets/stories/<id>/audio/<lang>/<nodeId>_<optionId>[_p<i>].m4a   choice option label
+                                                ("clip": another option's; "label_zero": <base>_zero)
   assets/audio/ui/<lang>/<key>.m4a                                  shared UI lines
 
 The child's name is never baked in. `{name}` appears at most once
@@ -97,7 +98,7 @@ UI_LINES = {
         'sticker_2': 'Bé nhận được hai sticker! Giỏi quá!',
         'section_behavior': 'Bé ngoan',
         'section_math': 'Học toán',
-        **{f'num_{n}': f'{w.capitalize()}.' for n, w in enumerate(NUMBER_WORDS['vi']) if 1 <= n <= MAX_SPOKEN},  # '.': the clone garbles a bare short word
+        **{f'num_{n}': f'{w.capitalize()}.' for n, w in enumerate(NUMBER_WORDS['vi']) if 0 <= n <= MAX_SPOKEN},  # '.': the clone garbles a bare short word
     },
     'en': {
         'rewind': 'Shall we try the other choice?',
@@ -107,7 +108,7 @@ UI_LINES = {
         'sticker_2': 'You got two stickers! Great job!',
         'section_behavior': 'Being good',
         'section_math': 'Numbers',
-        **{f'num_{n}': f'{w.capitalize()}.' for n, w in enumerate(NUMBER_WORDS['en']) if 1 <= n <= MAX_SPOKEN},  # '.': the clone garbles a bare short word
+        **{f'num_{n}': f'{w.capitalize()}.' for n, w in enumerate(NUMBER_WORDS['en']) if 0 <= n <= MAX_SPOKEN},  # '.': the clone garbles a bare short word
     },
 }
 
@@ -154,11 +155,23 @@ def line_clips(text: str, key: str, lang: str):
 
 
 def story_lines(story: dict, lang: str):
-    """(text, clip key) for every narrated line in [lang]."""
+    """(text, clip key) for every narrated line in [lang], each key once."""
+    seen = set()
+    for text, key in _story_lines(story, lang):
+        if key not in seen:
+            seen.add(key)
+            yield text, key
+
+
+def _story_lines(story: dict, lang: str):
     for node in story['nodes']:
         yield node['text'][lang], node['id']
         for opt in node.get('options', []):
-            yield opt['label'][lang], f'{node["id"]}_{opt["id"]}'
+            base = opt.get('clip') or f'{node["id"]}_{opt["id"]}'
+            if not opt.get('clip'):   # "clip": reuses that option's recording
+                yield opt['label'][lang], base
+            if opt.get('label_zero'):   # said instead when the card is 0
+                yield opt['label_zero'][lang], f'{base}_zero'
 
 
 def shown(path: Path) -> Path:

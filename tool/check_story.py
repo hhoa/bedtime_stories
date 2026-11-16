@@ -15,8 +15,9 @@ Errors (exit 1) are things the app or the house rules reject:
   - gendered words about the hero (say "bé" / "the little one")
   - image paths must be under images/ (one folder per story, no {hero})
   - pose cues need "pose", move cues need "to" in 0..1
-  - math stories ("math", docs/math.md): vars readable, every draw sayable (1..10), answers 1..field,
-    "counted" fits the field / waiting spots, number tokens name known vars ({n} only in labels,
+  - math stories ("math", docs/math.md): vars readable, every draw sayable (0..10), answers 1..field
+    (0..field with "zero": true), "counted" fits the field / waiting spots, "leave" fits the field
+    and the "home" spots, a leave cue only on a node with counted "leave", number tokens name known vars ({n} only in labels,
     which then need "answer"); number tokens only in math stories
   - with --art: every image exists, a pose cue or start pose names a pose
     its layer has, a cue names a part its picture has (layer kind in
@@ -47,7 +48,7 @@ LANGS = ('vi', 'en')
 HEROES = {'girl', 'boy', 'kid'}
 SECTIONS = {'behavior', 'math'}
 AMBIENTS = {'stars', 'sparkles', 'zzz', 'motes'}
-ACTIONS = {'hop', 'wiggle', 'pulse', 'pose', 'move', 'arrive'}
+ACTIONS = {'hop', 'wiggle', 'pulse', 'pose', 'move', 'arrive', 'leave'}
 NAME = '{name}'
 MAX_WORDS = {'vi': 12, 'en': 12}
 MAX_NODE_WORDS = {'vi': 40, 'en': 40}
@@ -153,8 +154,11 @@ def check_math(story, r):
         r.err('"math" block in a story that is not "section": "math"')
     if not math.get('counter'):
         r.err('math: needs "counter" (part kind prefix, e.g. "sheep")')
-    field, wait = math.get('field') or [], math.get('wait') or []
-    for name, spots in (('field', field), ('wait', wait)):
+    field, wait, home = math.get('field') or [], math.get('wait') or [], math.get('home') or []
+    low = 0 if math.get('zero') is True else 1
+    if 'zero' in math and not isinstance(math['zero'], bool):
+        r.err('math: "zero" must be true or false')
+    for name, spots in (('field', field), ('wait', wait), ('home', home)):
         for i, p in enumerate(spots):
             if not (isinstance(p, list) and len(p) == 2 and all(0 <= v <= 1 for v in p)):
                 r.err(f'math: {name}[{i}] must be [x, y] in 0..1')
@@ -193,17 +197,23 @@ def check_math(story, r):
                 continue
             if o.get('icon') is None and not math.get('icon'):
                 r.err(f'node {n.get("id")}/{o.get("id")}: no "icon" and no math "icon"')
-            want = 'learn' if str(a).startswith('near:') else 'kind'
-            if o.get('kind') != want:
-                r.err(f'node {n.get("id")}/{o.get("id")}: answer "{a}" should be kind "{want}"')
+            # kind = the right answer; learn = "near:x" or another number (e.g. the start count)
+            if str(a).startswith('near:') and o.get('kind') != 'learn':
+                r.err(f'node {n.get("id")}/{o.get("id")}: answer "{a}" should be kind "learn"')
             try:
                 vals = {eval_math(str(a).removeprefix('near:'), d) for d in draws}
             except ValueError as e:
                 r.err(f'node {n.get("id")}/{o.get("id")}: {e}')
                 continue
-            if min(vals) < 1 or max(vals) > len(field):
-                r.err(f'node {n.get("id")}/{o.get("id")}: answer can be {sorted(vals)} (must be 1..{len(field)})')
+            if min(vals) < low or max(vals) > len(field):
+                r.err(f'node {n.get("id")}/{o.get("id")}: answer can be {sorted(vals)} (must be {low}..{len(field)})')
         c = n.get('counted')
+        leave_cues = [x for cs in (n.get('cues') or {}).values() for x in cs if x.get('action') == 'leave']
+        if leave_cues and not (c or {}).get('leave'):
+            r.err(f'node {n.get("id")}: a "leave" cue needs counted "leave"')
+        for x in leave_cues:
+            if x.get('part') != math.get('counter'):
+                r.err(f'node {n.get("id")}: "leave" cue part must be the counter "{math.get("counter")}"')
         if c is None:
             continue
         if 'field' not in c:
@@ -216,6 +226,14 @@ def check_math(story, r):
                 if f + w > len(field) or w > len(wait):
                     r.err(f'node {n.get("id")}: counted can show {f} + {w} '
                           f'({len(field)} field spots, {len(wait)} waiting spots)')
+                    break
+                lv = eval_math(c['leave'], d) if c.get('leave') else 0
+                if lv < 0 or lv > f or lv > len(home):
+                    r.err(f'node {n.get("id")}: counted "leave" can be {lv} of {f} '
+                          f'({len(home)} home spots)')
+                    break
+                if f < low and n.get('type') == 'choice':
+                    r.err(f'node {n.get("id")}: a question with {f} objects shown')
                     break
         except ValueError as e:
             r.err(f'node {n.get("id")}: counted: {e}')
@@ -343,6 +361,19 @@ def check(story, r):
                     check_text(f'{ow} ({lang})', t, lang, r)
                     if NAME in t:
                         r.err(f'{ow} ({lang}): no {NAME} in option labels')
+                if o.get('label_zero') is not None:
+                    if not (story.get('math') or {}).get('zero') or o.get('answer') is None:
+                        r.err(f'{ow}: "label_zero" needs a math answer and "zero": true')
+                    for lang, t in local(f'{ow} label_zero', o.get('label_zero'), r).items():
+                        if '{' in t:
+                            r.err(f'{ow} label_zero ({lang}): plain words only')
+                if o.get('clip') is not None:
+                    src = next((x for m in nodes for x in m.get('options', [])
+                                if f'{m.get("id")}_{x.get("id")}' == o['clip']), None)
+                    if src is None or src.get('clip'):
+                        r.err(f'{ow}: "clip" "{o["clip"]}" is not an option with its own clips')
+                    elif src.get('label') != o.get('label'):
+                        r.err(f'{ow}: label differs from "{o["clip"]}"')
         elif kind == 'ending':
             check_image(where, n.get('sticker'), r)
         else:
@@ -431,7 +462,7 @@ def check_art(story_id, story, r):
         all_cues = [(lang, c) for lang, cs in (n.get('cues') or {}).items() for c in cs]
         for lang, c in all_cues:
             counter = (story.get('math') or {}).get('counter')
-            if c.get('action') == 'arrive' and c.get('part') == counter and f'{counter}1' in kinds:
+            if c.get('action') in ('arrive', 'leave') and c.get('part') == counter and f'{counter}1' in kinds:
                 continue   # the whole counted group (sheep1, sheep2, …)
             if c.get('part') not in kinds:
                 r.err(f'node {n["id"]} ({lang}): cue part "{c.get("part")}" not in {img} '

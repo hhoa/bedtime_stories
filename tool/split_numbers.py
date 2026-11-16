@@ -158,6 +158,8 @@ def lines(story: dict, lang: str):
         if has_numbers(n['text'][lang]):
             yield n['id'], n['text'][lang], None
         for o in n.get('options', []):
+            if o.get('clip'):
+                continue   # reuses another option's pieces
             t = o['label'][lang]
             if has_numbers(t):
                 ans = o.get('answer')

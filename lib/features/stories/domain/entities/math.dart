@@ -14,6 +14,8 @@ final class MathSpec {
     required this.vars,
     required this.field,
     this.wait = const [],
+    this.home = const [],
+    this.zero = false,
     this.iconAsset,
   });
 
@@ -29,6 +31,16 @@ final class MathSpec {
 
   /// Where newcomers wait before they `arrive`, in order.
   final List<({double x, double y})> wait;
+
+  /// Where objects go when they `leave` (hidden behind something drawn
+  /// later), in order: the first to leave goes to the first spot.
+  final List<({double x, double y})> home;
+
+  /// Answers (and counts) may be 0: every object has left (`"zero": true`).
+  final bool zero;
+
+  /// Smallest answer a card may show.
+  int get minAnswer => zero ? 0 : 1;
 
   /// One counted object (transparent picture) for the answer cards.
   final String? iconAsset;
@@ -128,11 +140,11 @@ int evalMath(String expression, Map<String, int> values) {
   return total;
 }
 
-/// The wrong answer next to [right]: one more or one less, never 0 nor
-/// above [max].
-int nearMiss(int right, int max, Random random) {
+/// The wrong answer next to [right]: one more or one less, never below
+/// [min] (1, or 0 in a story that allows zero) nor above [max].
+int nearMiss(int right, int max, Random random, {int min = 1}) {
   final options = [
-    if (right - 1 >= 1) right - 1,
+    if (right - 1 >= min) right - 1,
     if (right + 1 <= max) right + 1,
   ];
   return options[random.nextInt(options.length)];
@@ -169,7 +181,8 @@ const numberWords = {
   ],
 };
 
-/// Most a number token may say (clips `num_1` … `num_10`).
+/// Most a number token may say (clips `num_0` … `num_10`; `num_0` only in
+/// stories that allow zero).
 const maxSpokenNumber = 10;
 
 // ---------------------------------------------------------------------------

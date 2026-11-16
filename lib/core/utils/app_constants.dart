@@ -57,6 +57,9 @@ abstract final class AppConstants {
   static const wideLayoutMinWidth = 700.0;
   static const sceneAspectRatio = 4 / 3;
 
+  /// Sections page: a card's picture is never wider than this.
+  static const sectionCardMaxWidth = 380.0;
+
   /// Home grid: two columns once the content is at least this wide.
   static const storyGridTwoColumnWidth = 800.0;
 
@@ -88,6 +91,10 @@ abstract final class AppConstants {
 
   /// Math stories: delay between waiting objects as they `arrive`.
   static const arriveStagger = Duration(milliseconds: 350);
+
+  /// Math stories: delay between objects as they `leave` (shorter: up to 8
+  /// go home at once).
+  static const leaveStagger = Duration(milliseconds: 250);
 
   // Motion
   static const kenBurnsDuration = Duration(seconds: 14);

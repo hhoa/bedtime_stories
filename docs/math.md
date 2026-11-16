@@ -33,17 +33,20 @@ A math story is a **template**: each time it is opened (or "read again") the app
 }
 ```
 
-- `vars` in order: a range `[min, max]` (ends may use the vars above) or a fixed expression. Only `+`, `-`, whole numbers and vars. `check_story.py` tries every combination: each must stay 1…10, answers 1…(number of field spots), and every `counted` must fit.
+- `vars` in order: a range `[min, max]` (ends may use the vars above) or a fixed expression. Only `+`, `-`, whole numbers and vars. `check_story.py` tries every combination: each must stay 0…10, answers 1…(number of field spots) (0… with `zero`), and every `counted` must fit.
 - Text tokens (both languages, in lines and labels):
   - `{a}`: the number, read from the shared clip `assets/audio/ui/<lang>/num_<n>.m4a` ("hai" / "two"). Shown as a word, capitalised at a sentence start.
   - `{count:c}`: "một, hai, ba" up to c; object k hops on number k (exact, no cue timing needed). `{count:c:sleep}`: object k switches to pose `sleep` instead.
   - `{n}`: only in option labels: that card's own number (`"label": {"vi": "{n} bạn cừu", "en": "{n} sheep"}`).
 - Node `"counted": {"field": "a", "wait": "b"}`: objects 1…a stand on their field spots, the next b on the waiting spots, the rest are hidden. A choice reusing a scene's picture sets its own `counted`.
 - Cue `{"word": "nhảy qua", "part": "sheep", "action": "arrive"}`: every waiting object walks to its field spot, one after another.
-- Options: `"answer": "c"` on the `kind` option (right), `"answer": "near:c"` on the `learn` option (one more or one less, never 0, never above the field). `icon` may be left out (the cards draw `math.icon` N times under the digit).
+- **Taking away** (`math_minus`): `"home": [[x, y], …]` in the `math` block = where leaving objects go (behind a `covers` piece drawn later, e.g. a bush). Node `"counted": {"field": "a", "leave": "b"}` + cue `{"word": "bay về nhà", "part": "firefly", "action": "leave"}`: the **highest-numbered** b field objects slide one after another (`leaveStagger`) to `home[0]`, `home[1]`…, so the ones that stay never move. `leave` ≤ field and ≤ number of home spots; `leave` 0 is a no-op.
+- Options: `"answer": "c"` on the `kind` option (right); on the `learn` option `"answer": "near:c"` (one more or one less, never below the smallest answer, never above the field) or another expression (e.g. `"a"`, the start count: the typical take-away slip). `icon` may be left out (the cards draw `math.icon` N times under the digit, in rows: up to 3 per row, 9 = 3 × 3, 0 = digit only).
+- **Zero** (`"zero": true` in the `math` block, parent decision 2026-11-16 for take-away): answers and a choice's `counted.field` may be 0 ("all went home"). `{a}` = 0 reads `num_0` ("không" / "zero"), `{count:0}` says nothing, `near:0` = 1. Write lines that read for 0 too: vi "còn lại {e}" (no noun after the number), labels "Số {n}"; en "{e} left". Without `zero` answers stay ≥ 1. An option may set `"label_zero": {"vi": "Không còn bạn nào", "en": "None left"}`: said and shown instead of its label when its card is 0 (clip `<base>_zero`), so labels can keep "Còn {n} bạn".
+- **Shared label clips**: options with the same label text in both languages can reuse one recording with `"clip": "<node>_<option>"` (that option's clips, also for `label_zero`); `math_minus` records only `c1_right_full` + `c1_right_zero` for all four cards.
 - **Write so any number fits.** English never agrees with the number: "{b} more sheep wait by the door", not "is waiting"; nouns that don't change (sheep, fish) or "{n} of them"… Vietnamese numbers need no agreement. Don't write a count in words ("hai bạn cừu nữa"): use `{b}`.
 - Each line is cut at every token; the words between tokens are separate clips (`<node>_p0`, `_p1`…). Fewer tokens = smoother voice: say the numbers where they matter (question, the count, Lulu's lesson), and let other lines speak generally ("các bạn cừu", "the sheep").
-- **Recording**: the parent reads each number line **in one go** with the example numbers `gen_audio.py --list` prints (`<key>_full.m4a`, name left out). `tool/split_numbers.py <id>` lines the known words up with the recording (torchaudio MMS_FA forced alignment, on this machine), cuts at the quietest moment around each number and writes the pieces (`<key>_p<i>.wav`); the full take goes to `audio_backup/`. Then `clean_audio.py` as usual. `num_1` … `num_10` are recorded once per language (UI lines). If the joins sound too choppy for a line, the fallback is the cloned voice reading every number variant of it (more clips to check, bigger story).
+- **Recording**: the parent reads each number line **in one go** with the example numbers `gen_audio.py --list` prints (`<key>_full.m4a`, name left out). `tool/split_numbers.py <id>` lines the known words up with the recording (torchaudio MMS_FA forced alignment, on this machine), cuts at the quietest moment around each number and writes the pieces (`<key>_p<i>.wav`); the full take goes to `audio_backup/`. Then `clean_audio.py` as usual. `num_1` … `num_10` are recorded once per language (UI lines), plus `num_0` for stories with `zero`. If the joins sound too choppy for a line, the fallback is the cloned voice reading every number variant of it (more clips to check, bigger story).
 
 ## Curriculum (one topic per story, in this order)
 
@@ -59,7 +62,7 @@ Later topics build on earlier ones; `story-idea-checker` compares a new math ide
 
 ## Writing rules (on top of CLAUDE.md)
 
-- Numbers ≤ 10 for counting, sums and differences ≤ 5. Both options plausible, but clearly different to a 3-year-old (2 vs 3, not 7 vs 8; never 0).
+- Numbers ≤ 10 for counting, sums and differences ≤ 5 by default (a story may go higher when the parent asks: `math_minus` starts with up to 9). Both options plausible, but clearly different to a 3-year-old (2 vs 3, not 7 vs 8); 0 only with `"zero": true`.
 - **The picture must match the words exactly.** Every counted object is its own part on the stage; no AI picture ever shows a count (AI miscounts). Say the number in the line and show it on screen at the same moment.
 - Objects are familiar, countable at a glance, all the same kind in one question: apples, stars, cookies, ducks, blocks. Spread out, never overlapping.
 - Numbers in the text are tokens (`{a}`, `{count:c}`), never digits or fixed words, so every play can use new numbers.

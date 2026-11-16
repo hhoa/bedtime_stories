@@ -1,0 +1,26 @@
+{
+  "gates": {
+    "outline": "2026-11-16",
+    "script": "2026-11-16",
+    "art_prompts": "2026-11-16"
+  },
+  "listened": {
+    "vi": [],
+    "en": []
+  },
+  "notes": [
+    "2026-11-16: second math story (section math, curriculum step 6, taking away). Idea checker SIMILAR to math_plus (avoid sheep, bed counting, arrive beat). Fireflies fly home into a bush on a night porch.",
+    "2026-11-16: parent decisions: answer may be 0 (all fireflies went home to sleep) and up to 9 fireflies (a 3-9, b 1, d 1-c, e 0-7). Needs app features before staging: leave (mirror of arrive, math.home), zero answers (math.zero, num_0 clip, digit-only card, near:0 -> 1), 9-icon CountIcon layout. Outline approved.",
+    "2026-11-16: engine built (math.home, counted.leave, cue leave + leaveStagger, math.zero + num_0, near:0 -> 1, CountIcon rows up to 3 per row; parser + check_story + tests + docs/math.md). Review FIX b1 singular applied, d2 en reworded. Script approved. Recording can start (num_0 vi/en needed).",
+    "2026-11-16: art prompts written + reviewed (FIX: bush top ~0.4 with clean outline, no trees behind it; applied). New Gemini: room_porch, hero_k (attach hero_j), props_firefly (cut with --solid first), cover, sticker. Reused: room_night (tidy_toys), hero_b, lulu_a, props (tidy_toys), hero_j (math_plus). Staging: flip hero in porch scenes like math_plus. Prompts page published.",
+    "2026-11-16: batch 1 in (~/Downloads/math_minus -> story_art/math_minus): all 5 OK. hero_k came 2x2 (wave, yawn + copies of think/clap): cut --grid 2x2, bed_wave sprite mirrored so the flipped hero waves toward the bush. Fireflies use firefly_3 (faces left). stage.json from docs/stories/math_minus/mk_stage.py (also writes math.field/home = pivots: firefly pivot = bottom, +0.0387). Hero hero_j/hero_k 0.5 at [0.135,0.86] flipped; fireflies 0.2, top row y 0.45 x 0.40-0.66, bottom y 0.59 x 0.4325-0.6275; home 8 spots fully hidden by bush_front (checked). End: tell_truth bedroom, Lulu [0.40,0.27], ambient_origin [0.19,0.46]. Wired; check --art 0 errors; 0.8 MB. Stills gate pending (~/Downloads/story_art/math_minus/stills_v1.jpg). Tests: only audio missing.",
+    "2026-11-16: stills v1: parent wants the girl sitting on the deck's SIDE edge, turned 3/4 to the right, like the cover. Chose a new Gemini sheet hero_l (6 poses side_awake/point/think/clap/wave/yawn, attach girl.png + cover.png, 3x2). Prompts page republished (v2). Waiting for kit/hero_l.png; then restage: hero on the side edge (~[0.30, 0.79] feet), no flip, field shifted right if it crowds her hand; hero_j/hero_k unused in porch.",
+    "2026-11-16: hero_l in (~/Downloads/hero_l.png): top row side_awake/point/think OK (3/4 right, like the cover); bottom row legs faded into green -> redo (prompt updated, page republished).",
+    "2026-11-16: hero_l v2 in (~/Downloads/hero_l.png; v1 kept as kit/hero_l_v1.png): all 6 whole. Restaged: hero_l 0.5 at [0.26, 0.80] on the deck side edge (parent: a bit more left), no flip; fireflies top y 0.45 x 0.42-0.68, bottom y 0.59 x 0.4525-0.6475. Stills v2 at ~/Downloads/story_art/math_minus/stills_v2.jpg, gate pending. en clone started (parent OK'd AI voice for English).",
+    "2026-11-16: en cloned: num_0 (UI) + s1_p1, d2, end_p0 + 13 *_full; split_numbers --lang en; cleaned 31 pieces (14 flagged 20-30 dB, clone pause noise, like math_plus; c1_right_p1 soft -20.1). cue_times en: 36 cues. story.json cues kept one per line (mk_stage.py formats). Preview ~/Downloads/story_art/math_minus/math_minus_play_en.wav (a6 b1 c5 d2 e3, both learn paths). Waiting: parent listens to en, approves stills v2, records vi (num_0 + lines).",
+    "2026-11-16: hero moved left/up (stills v3). c2 labels = \"Còn {n} bạn\"; all 4 cards reuse c1_right clips (\"clip\"), 0 card says label_zero \"Không còn bạn nào\" / \"None left\" (en cloned).",
+    "2026-11-16: vi recorded by parent (Voice Memos, copied), cleaned, split, cues timed; c1_near_full not used. Previews math_minus_play_vi(.wav, _zero). Tests pass. Waiting: parent listens vi + en, approves stills v3, plays in Chrome."
+  ],
+  "prompts_page": "https://claude.ai/artifact/5yjJ4Eji9SFcgcGdE2y9sQ",
+  "redo": {}
+}
