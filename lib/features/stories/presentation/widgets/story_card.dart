@@ -12,7 +12,7 @@ import 'package:bedtime_stories/core/widgets/story_image.dart';
 class StoryCard extends StatelessWidget {
   const StoryCard({required this.story, required this.onTap, super.key});
 
-  final Story story;
+  final StorySummary story;
   final VoidCallback onTap;
 
   @override

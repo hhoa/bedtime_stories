@@ -170,7 +170,7 @@ class _StickerGrid extends StatelessWidget {
             for (final s in stories)
               if (s.section == section && s.stickerAsset != null) s,
           ],
-          _ => const <Story>[],
+          _ => const <StorySummary>[],
         };
         if (stories.isEmpty) return const SliverToBoxAdapter();
         return SliverMainAxisGroup(
@@ -196,31 +196,34 @@ class _StickerGrid extends StatelessWidget {
     );
   }
 
-  Widget _grid(List<Story> stories, Map<String, int> stickers) => SliverPadding(
-    padding: const EdgeInsets.fromLTRB(
-      AppSpace.xl,
-      0,
-      AppSpace.xl,
-      AppSpace.xl,
-    ),
-    sliver: SliverGrid.builder(
-      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: AppConstants.stickerTileSize + AppSpace.xl,
-        mainAxisSpacing: AppSpace.lg,
-        crossAxisSpacing: AppSpace.lg,
-        mainAxisExtent: AppConstants.stickerTileSize + 44,
-      ),
-      itemCount: stories.length,
-      itemBuilder: (context, i) =>
-          _StickerTile(story: stories[i], count: stickers[stories[i].id] ?? 0),
-    ),
-  );
+  Widget _grid(List<StorySummary> stories, Map<String, int> stickers) =>
+      SliverPadding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpace.xl,
+          0,
+          AppSpace.xl,
+          AppSpace.xl,
+        ),
+        sliver: SliverGrid.builder(
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            maxCrossAxisExtent: AppConstants.stickerTileSize + AppSpace.xl,
+            mainAxisSpacing: AppSpace.lg,
+            crossAxisSpacing: AppSpace.lg,
+            mainAxisExtent: AppConstants.stickerTileSize + 44,
+          ),
+          itemCount: stories.length,
+          itemBuilder: (context, i) => _StickerTile(
+            story: stories[i],
+            count: stickers[stories[i].id] ?? 0,
+          ),
+        ),
+      );
 }
 
 class _StickerTile extends StatelessWidget {
   const _StickerTile({required this.story, required this.count});
 
-  final Story story;
+  final StorySummary story;
   final int count;
 
   @override

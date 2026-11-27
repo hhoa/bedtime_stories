@@ -53,7 +53,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from clean_audio import CLEAN_TAG, boost, mark_cleaned  # noqa: E402
+from clean_audio import aac_args, boost, mark_cleaned  # noqa: E402
 from story_text import (MAX_SPOKEN, NUMBER_WORDS, example_text, example_values,  # noqa: E402
                         has_numbers, option_example, tokens)
 
@@ -120,9 +120,7 @@ def speak(text: str, out: Path, lang: str) -> None:
         subprocess.run(['say', '-v', SAY_VOICES[lang], '-r', str(RATE), '-o', str(aiff), text],
                        check=True)
         subprocess.run(
-            ['ffmpeg', '-y', '-loglevel', 'error', '-i', str(aiff),
-             '-ac', '1', '-codec:a', 'aac', '-b:a', '64k',
-             '-metadata', f'comment={CLEAN_TAG}', str(out)],
+            ['ffmpeg', '-y', '-loglevel', 'error', '-i', str(aiff), *aac_args(), str(out)],
             check=True,
         )
     mark_cleaned(out)
@@ -200,13 +198,14 @@ def clone_speak(jobs: list[tuple[str, Path]], ref: Path, lang: str,
             cmd += ['--seed', str(seed)]
         subprocess.run(cmd, input=stdin, text=True, check=True, stdout=subprocess.DEVNULL)
         for _, out in jobs:
-            out.parent.mkdir(parents=True, exist_ok=True)
+            # Trimmed copy stays lossless: boost() does the one AAC encode.
+            trimmed = wavs[out].with_suffix('.trim.wav')
             subprocess.run(
                 ['ffmpeg', '-y', '-loglevel', 'error', '-i', str(wavs[out]), '-af', TRIM,
-                 '-ac', '1', '-codec:a', 'aac', '-b:a', '64k', str(out)],
+                 '-ac', '1', '-c:a', 'pcm_f32le', str(trimmed)],
                 check=True,
             )
-            boost(out, out)
+            boost(trimmed, out)
             mark_cleaned(out)
             print(f'  {shown(out)}')
 

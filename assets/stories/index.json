@@ -1,1 +1,94 @@
-{"stories": ["prepare_stuff_vacation", "clock_time", "tidy_toys", "tell_truth", "keep_promise", "candy_tummy", "math_plus", "math_minus"]}
+{
+ "stories": [
+  "prepare_stuff_vacation",
+  "clock_time",
+  "tidy_toys",
+  "tell_truth",
+  "keep_promise",
+  "candy_tummy",
+  "math_plus",
+  "math_minus"
+ ],
+ "meta": {
+  "prepare_stuff_vacation": {
+   "section": "behavior",
+   "title": {
+    "vi": "{name} và chiếc ba lô nhỏ",
+    "en": "{name} and the Little Backpack"
+   },
+   "cover": "images/cover.webp",
+   "sticker": "images/sticker.webp",
+   "hotspots": false
+  },
+  "clock_time": {
+   "section": "behavior",
+   "title": {
+    "vi": "{name} và Bác Đồng Hồ tích tắc",
+    "en": "{name} and Mr. Tick-Tock"
+   },
+   "cover": "images/cover.webp",
+   "sticker": "images/sticker.webp",
+   "hotspots": false
+  },
+  "tidy_toys": {
+   "section": "behavior",
+   "title": {
+    "vi": "{name} và những bạn đồ chơi về nhà",
+    "en": "{name} Helps the Toys Go Home"
+   },
+   "cover": "images/cover.webp",
+   "sticker": "images/sticker.webp",
+   "hotspots": false
+  },
+  "tell_truth": {
+   "section": "behavior",
+   "title": {
+    "vi": "{name} và bình hoa của Lulu",
+    "en": "{name} and Lulu's Flower Vase"
+   },
+   "cover": "images/cover.webp",
+   "sticker": "images/sticker.webp",
+   "hotspots": false
+  },
+  "keep_promise": {
+   "section": "behavior",
+   "title": {
+    "vi": "{name} và lời hứa ngón út",
+    "en": "{name} and the Pinky Promise"
+   },
+   "cover": "images/cover.webp",
+   "sticker": "images/sticker.webp",
+   "hotspots": false
+  },
+  "candy_tummy": {
+   "section": "behavior",
+   "title": {
+    "vi": "{name} và hũ kẹo cầu vồng",
+    "en": "{name} and the Rainbow Candy Jar"
+   },
+   "cover": "images/cover.webp",
+   "sticker": "images/sticker.webp",
+   "hotspots": false
+  },
+  "math_plus": {
+   "section": "math",
+   "title": {
+    "vi": "{name} đếm cừu bông",
+    "en": "{name} Counts the Little Sheep"
+   },
+   "cover": "images/cover.webp",
+   "sticker": "images/sticker.webp",
+   "hotspots": false
+  },
+  "math_minus": {
+   "section": "math",
+   "title": {
+    "vi": "{name} chúc đom đóm ngủ ngon",
+    "en": "{name} Says Good Night to the Fireflies"
+   },
+   "cover": "images/cover.webp",
+   "sticker": "images/sticker.webp",
+   "hotspots": false
+  }
+ }
+}

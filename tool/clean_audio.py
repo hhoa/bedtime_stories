@@ -14,8 +14,9 @@ For each new clip:
   3. loudness  gain toward -16 LUFS; a peak limiter at -2 dB may shave the
                loudest word by at most 6 dB (more flattens the voice), so a
                clip with sharp peaks stays a little softer (down to -20 LUFS)
-  4. encode    mono AAC 64k with Apple's encoder (aac_at, as the phone uses;
-               ffmpeg's own when missing). Keeps a bilingual story small.
+  4. encode    mono AAC 40k at 32 kHz with Apple's encoder (aac_at, as the
+               phone uses; ffmpeg's own when missing). Keeps a bilingual
+               story small; the parent picked this by ear over 64k / 48 kHz.
 
 Noise is measured in float from real pauses: phones start a recording with
 digital silence, which once passed for "no noise" and skipped the denoise.
@@ -37,7 +38,8 @@ as new. Clips cleaned before the tag existed get it (no re-encode) on the next
 clean run.
 
   python3 tool/clean_audio.py --story <id>          # clean new recordings
-  python3 tool/clean_audio.py --story <id> --redo   # re-clean all from originals
+  python3 tool/clean_audio.py --story <id> --redo   # re-clean all from originals (clips with no
+                                                    # original are re-encoded if their format is old)
   python3 tool/clean_audio.py --check [--story <id>]  # report levels, change nothing
   python3 tool/clean_audio.py --restore [--story <id>]  # put the originals back
   python3 tool/clean_audio.py --ui                  # shared clips (assets/audio/ui)
@@ -76,6 +78,7 @@ SILENCE_BELOW, MIN_SILENCE = 25.0, 0.2  # silence = this far under the voice, th
 LEAD, TAIL, FADE = 0.05, 0.15, 0.015  # seconds kept / faded at the edges
 MAX_BYTES = 150 * 1024  # keep in sync with AUDIO_MAX in check_assets.py
 CLEAN_TAG = 'bedtime_stories_cleaned'  # m4a comment on every finished clip
+AUDIO_BITRATE, AUDIO_RATE = '40k', 32000  # every app clip: mono AAC (see aac_args)
 
 # --check limits
 OK_I = (-20.0, -14.0)
@@ -299,14 +302,55 @@ def aac_encoder() -> str:
     return _AAC
 
 
+def aac_args() -> list[str]:
+    """ffmpeg output options of every app clip (gen_audio.py uses them too)."""
+    return ['-ac', '1', '-ar', str(AUDIO_RATE), '-codec:a', aac_encoder(), '-b:a', AUDIO_BITRATE,
+            '-metadata', f'comment={CLEAN_TAG}']
+
+
 def encode(src: Path, dst: Path, af: str) -> None:
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / f'clip.{EXT}'
-        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(src), '-af', af,
-             '-ac', '1', '-codec:a', aac_encoder(), '-b:a', '64k',
-             '-metadata', f'comment={CLEAN_TAG}', str(out)])
+        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(src), '-af', af, *aac_args(), str(out)])
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.move(str(out), dst)
+
+
+def encode_limited(src: Path, dst: Path, gain: float) -> tuple[float, float] | None:
+    """Encode with [gain] dB and the peak limiter. AAC can overshoot the
+    limiter on sharp sounds: the true peak is measured after encoding and the
+    ceiling lowered until it fits. Returns loudness(dst)."""
+    ceiling = LIMIT_DB
+    for _ in range(4):
+        encode(src, dst, f'volume={gain:.2f}dB,alimiter=limit='
+               f'{10 ** (ceiling / 20):.4f}:attack=5:release=50:level=0:latency=1')
+        after = loudness(dst)
+        over = (after[1] if after else levels(dst)[1]) - TARGET_TP
+        if over <= 0 or ceiling < -12:
+            break
+        ceiling -= over + 0.3
+    return after
+
+
+def sample_rate(path: Path) -> int:
+    out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries',
+                          'stream=sample_rate', '-of', 'default=nw=1:nk=1', str(path)],
+                         capture_output=True, text=True).stdout.strip()
+    return int(out) if out.isdigit() else 0
+
+
+def reencode(path: Path) -> None:
+    """Bring a finished clip that has no original (cloned, or cleaned on
+    another machine) to the current format: same sound and level, encoded
+    once more. The limiter (which costs a little loudness) is used only when
+    the new encode pushes a peak over what --check allows."""
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / f'src.{EXT}'
+        shutil.copy(path, copy)
+        encode(copy, path, 'anull')
+        after = loudness(path)
+        if (after[1] if after else levels(path)[1]) > MAX_TP:
+            encode_limited(copy, path, 0.0)
 
 
 def boost(src: Path, dst: Path) -> float:
@@ -323,15 +367,7 @@ def boost(src: Path, dst: Path) -> float:
         # dst may be src: read from a copy.
         tmp_src = Path(tmp) / f'src{src.suffix}'
         shutil.copy(src, tmp_src)
-        ceiling = LIMIT_DB
-        for _ in range(4):
-            encode(tmp_src, dst, f'volume={gain:.2f}dB,alimiter=limit='
-                   f'{10 ** (ceiling / 20):.4f}:attack=5:release=50:level=0:latency=1')
-            after = loudness(dst)
-            over = (after[1] if after else levels(dst)[1]) - TARGET_TP
-            if over <= 0 or ceiling < -12:
-                break
-            ceiling -= over + 0.3
+        encode_limited(tmp_src, dst, gain)
     return gain
 
 
@@ -377,17 +413,7 @@ def clean(src: Path, dst: Path, nr: float) -> dict:
         # more flattens the voice. Sharper clips stay a bit under TARGET_I.
         gain = min(gain, LIMIT_DB - peak + MAX_SQUASH)
         gain = min(max(gain, -20.0), 35.0)
-        # AAC can overshoot the limiter on sharp sounds: measure the true
-        # peak after encoding and lower the ceiling until it fits.
-        ceiling = LIMIT_DB
-        for _ in range(4):
-            encode(trimmed, dst, f'volume={gain:.2f}dB,alimiter=limit='
-                   f'{10 ** (ceiling / 20):.4f}:attack=5:release=50:level=0:latency=1')
-            after_i = loudness(dst)
-            over = (after_i[1] if after_i else levels(dst)[1]) - TARGET_TP
-            if over <= 0 or ceiling < -12:
-                break
-            ceiling -= over + 0.3
+        after_i = encode_limited(trimmed, dst, gain)
 
     snr = tuple(dn['snr']) if dn.get('denoised') else (before.snr, before.snr)
     return {'cut_lead': start, 'cut_tail': before.duration - end, 'denoised': dn.get('denoised', False),
@@ -408,6 +434,7 @@ def do_clean(files: list[Path], redo: bool, nr: float) -> int:
     manifest = load_manifest()
     tag_old_clips(files, manifest)
     jobs = []  # (original in backup, clip path)
+    stale = []  # finished clips with no original, still in an older format
     for src in files:
         dst = src.with_suffix(f'.{EXT}')
         entry = manifest.get(key(dst))
@@ -418,8 +445,19 @@ def do_clean(files: list[Path], redo: bool, nr: float) -> int:
             jobs.append((b, src, dst))
         elif redo and entry and entry.get('original'):
             jobs.append((ROOT / entry['original'], src, dst))
+        elif redo and sample_rate(src) != AUDIO_RATE:
+            stale.append(src)
+    for clip in stale:
+        reencode(clip)
+        if key(clip) in manifest:
+            manifest[key(clip)]['sha1'] = sha1(clip)
+            save_manifest(manifest)
+        print(f'  {key(clip)}  no original: re-encoded to {AUDIO_BITRATE} / {AUDIO_RATE} Hz')
+    if stale:
+        print(f'{len(stale)} clip(s) without an original re-encoded.')
     if not jobs:
-        print('No new recordings to clean.')
+        if not stale:
+            print('No new recordings to clean.')
         return 0
     flagged = 0
     for orig, src, dst in jobs:
@@ -519,7 +557,9 @@ def main() -> int:
     mode = p.add_mutually_exclusive_group()
     mode.add_argument('--check', action='store_true', help='report problems, change nothing')
     mode.add_argument('--restore', action='store_true', help='copy originals back')
-    mode.add_argument('--redo', action='store_true', help='re-clean every recording from its original')
+    mode.add_argument('--redo', action='store_true',
+                      help='re-clean every recording from its original; re-encode clips without one '
+                           'that are in an older format')
     p.add_argument('--denoise', type=float, default=DENOISE_DB,
                    help=f'most the background noise is turned down, dB (default {DENOISE_DB:g}, 0 = off)')
     args = p.parse_args()

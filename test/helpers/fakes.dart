@@ -159,14 +159,14 @@ final class FakeStoryRepository implements StoryRepository {
   final languages = <AppLanguage>[];
 
   @override
-  Future<Either<Failure, List<Story>>> getStories(
+  Future<Either<Failure, List<StorySummary>>> getStories(
     AppLanguage language, {
     StorySection? section,
   }) async {
     languages.add(language);
     return Right([
       for (final s in stories.values)
-        if (section == null || s.section == section) s,
+        if (section == null || s.section == section) s.summary,
     ]);
   }
 

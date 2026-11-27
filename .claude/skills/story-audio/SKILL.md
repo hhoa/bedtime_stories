@@ -24,13 +24,13 @@ tool/voice/.venv/bin/python tool/split_numbers.py <id>   # math stories, first: 
 python3 tool/clean_audio.py --story <id>           # only clips not cleaned yet
 python3 tool/clean_audio.py --check --story <id>
 ```
-What it does per clip (60 Hz high-pass, `tool/denoise.py`, trim, toward -16 LUFS, mono AAC 64k via Apple `aac_at`; numbers in CLAUDE.md "Audio" and the tool's docstring). Other formats become `.m4a`.
+What it does per clip (60 Hz high-pass, `tool/denoise.py`, trim, toward -16 LUFS, mono AAC 40k at 32 kHz via Apple `aac_at`; numbers in CLAUDE.md "Audio" and the tool's docstring). Other formats become `.m4a`.
 
 **Approved sound (parent, 2026-11-10): keep the recording's own quality, remove only the background noise.** Every clip, every story, both languages, no asking:
 - Denoise = `tool/denoise.py` (needs `tool/cutout/.venv`): learns the steady noise (fan, air con, hum, hiss) from the clip's own pauses and subtracts it per frequency (Wiener-style, `OVER = 3`, at most `--denoise 24` dB). Voice stays within ~0.5 dB; pauses drop ~15–20 dB. Don't swap in ffmpeg `afftdn` / `anlmdn` / `agate`: on these recordings they either changed nothing or ate the words.
 - Noise is measured in float, skipping digital silence (< -100 dB). Phones start a recording with exact zeros; the old cleaner read those as "no noise, 85 dB SNR" and skipped the denoise, then boosted the hum +25 dB with the voice. If a report says "clean already" or SNR > 50 for a phone recording, suspect this again.
 - Limiter shaves the loudest word by at most 6 dB (`MAX_SQUASH`); a peaky clip stays a little soft (down to -20 LUFS) instead of sounding flattened. Don't raise it to hit -16 exactly.
-- Bitrate 64k is not the problem (the phone records at 64k); don't raise it to "fix" noise.
+- Bitrate is not the problem (40k at 32 kHz, picked by the parent by ear against the phone's 64k); don't raise it to "fix" noise.
 - Any change to the cleaner: run it on scratch copies first (`clean_audio.clean(orig, scratch_dst, 24)` from the originals in `audio_backup/`), measure voice change (must stay ≤ ~0.5 dB) and pause level, and make an old-vs-new file for the parent (pairs with 1 s gaps in the scratchpad) before `--redo` on the story. Keep the old clips in the scratchpad until the parent approves.
 - If the parent says a clip sounds noisy: compare original vs cleaned (pause level, voice level) before touching settings; a clip with noise < ~15 dB under the voice needs a re-take, not stronger denoise. Originals → `audio_backup/` (only copy of real recordings; `--restore` puts them back, `--redo` re-cleans from them). Each finished clip carries a `bedtime_stories_cleaned` tag inside the file, so a fresh clone (no `audio_backup/`) doesn't clean it twice. A clip whose file changed after cleaning without the tag counts as a new take and is cleaned again.
 

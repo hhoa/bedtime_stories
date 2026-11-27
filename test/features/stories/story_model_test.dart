@@ -61,10 +61,23 @@ Story _parse(
 ).toEntity(baseDir: 'b', language: language, layers: layers);
 
 /// Reads every asset straight from the project folder.
+/// Real files from disk; remembers what was asked for. [index] replaces
+/// the story index when given.
 final class _FileBundle extends CachingAssetBundle {
+  _FileBundle({this.index});
+
+  final Map<String, dynamic>? index;
+  final loaded = <String>[];
+
   @override
-  Future<ByteData> load(String key) async =>
-      ByteData.sublistView(await File(key).readAsBytes());
+  Future<ByteData> load(String key) async {
+    loaded.add(key);
+    final index = this.index;
+    if (index != null && key == AppConstants.storyIndexAsset) {
+      return ByteData.sublistView(utf8.encode(jsonEncode(index)));
+    }
+    return ByteData.sublistView(await File(key).readAsBytes());
+  }
 }
 
 void main() {
@@ -355,6 +368,56 @@ void main() {
       expect(math.every((s) => s.section == StorySection.math), isTrue);
       expect(behavior.every((s) => s.section == StorySection.behavior), isTrue);
       expect(math.length + behavior.length, all.length);
+    });
+
+    test('lists from the index alone, no story file loaded', () async {
+      final bundle = _FileBundle();
+      final repo = AssetStoryRepository(bundle: bundle);
+      final all = (await repo.getStories(AppLanguage.vi)).getOrElse(() => []);
+      expect(all.map((s) => s.id), bundledIds);
+      expect(bundle.loaded, [AppConstants.storyIndexAsset]);
+    });
+
+    test(
+      'index entries match their stories (else: tool/wire_story.py <id>)',
+      () async {
+        for (final language in AppLanguage.values) {
+          final repo = AssetStoryRepository(bundle: _FileBundle());
+          final all = (await repo.getStories(language)).getOrElse(() => []);
+          expect(all, [
+            for (final id in bundledIds)
+              loadBundledStory(id, language: language).summary,
+          ]);
+        }
+      },
+    );
+
+    test('an index without entries lists from the story files', () async {
+      final repo = AssetStoryRepository(
+        bundle: _FileBundle(index: {'stories': bundledIds}),
+      );
+      final all = (await repo.getStories(AppLanguage.en)).getOrElse(() => []);
+      expect(all, [
+        for (final id in bundledIds)
+          loadBundledStory(id, language: AppLanguage.en).summary,
+      ]);
+    });
+
+    test('asks for hotspots.json only when the index has no "none"', () async {
+      final id = bundledIds.first;
+      final hotspots = '${AppConstants.storiesRoot}/$id/images/hotspots.json';
+      expect(File(hotspots).existsSync(), isFalse);
+
+      final listed = _FileBundle();
+      final story = await AssetStoryRepository(
+        bundle: listed,
+      ).getStory(id, AppLanguage.vi);
+      expect(story.isRight(), isTrue);
+      expect(listed.loaded, isNot(contains(hotspots)));
+
+      final bare = _FileBundle(index: {'stories': bundledIds});
+      await AssetStoryRepository(bundle: bare).getStory(id, AppLanguage.vi);
+      expect(bare.loaded, contains(hotspots));
     });
   });
 

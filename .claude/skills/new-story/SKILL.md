@@ -61,7 +61,7 @@ Every story is a kit story: read `docs/kit.md` first (rules, lessons, the `tidy_
 8. `python3 tool/check_story.py <id> --art` and `python3 tool/check_assets.py <id>`. **Report every OVER line to the user** and offer to downsize (a smaller sheet `scale`, fewer distinct sprites).
 
 ## 4. Wire + test (yourself)
-1. `python3 tool/wire_story.py <id>`: adds the id to `assets/stories/index.json` and the story's folders to `pubspec.yaml` (`images/layers/` only if it exists). Safe to re-run; rerun after the first `stage.py` run.
+1. `python3 tool/wire_story.py <id>`: adds the id and its list entry (section, title, cover, sticker, hotspots) to `assets/stories/index.json` and the story's folders to `pubspec.yaml` (`images/layers/` only if it exists). Safe to re-run; rerun after the first `stage.py` run and whenever the title, section, cover or sticker changes.
 2. Audio before tests (the asset test checks every clip, both languages): run `/story-audio <id>` steps 1–4. Whenever the parent says recordings are in, clean them first (`clean_audio.py --story <id>` + `--check`, no asking), then the missing check and clone.
 3. After the audio is in: `tool/cutout/.venv/bin/python tool/cue_times.py <id>` (cue `at` from the real clips; rerun after any clip changes).
 4. `fvm flutter analyze` and `fvm flutter test`. On failure route the exact error to the file's owner. Max 2 rounds, then report.

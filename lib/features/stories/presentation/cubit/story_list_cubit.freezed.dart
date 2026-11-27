@@ -122,7 +122,7 @@ return failure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<Story> stories)?  loaded,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<StorySummary> stories)?  loaded,TResult Function( String message)?  failure,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case StoryListLoading() when loading != null:
 return loading();case StoryListLoaded() when loaded != null:
@@ -145,7 +145,7 @@ return failure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<Story> stories)  loaded,required TResult Function( String message)  failure,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<StorySummary> stories)  loaded,required TResult Function( String message)  failure,}) {final _that = this;
 switch (_that) {
 case StoryListLoading():
 return loading();case StoryListLoaded():
@@ -164,7 +164,7 @@ return failure(_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<Story> stories)?  loaded,TResult? Function( String message)?  failure,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<StorySummary> stories)?  loaded,TResult? Function( String message)?  failure,}) {final _that = this;
 switch (_that) {
 case StoryListLoading() when loading != null:
 return loading();case StoryListLoaded() when loaded != null:
@@ -213,11 +213,11 @@ String toString() {
 
 
 class StoryListLoaded implements StoryListState {
-  const StoryListLoaded(final  List<Story> stories): _stories = stories;
+  const StoryListLoaded(final  List<StorySummary> stories): _stories = stories;
   
 
- final  List<Story> _stories;
- List<Story> get stories {
+ final  List<StorySummary> _stories;
+ List<StorySummary> get stories {
   if (_stories is EqualUnmodifiableListView) return _stories;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_stories);
@@ -254,7 +254,7 @@ abstract mixin class $StoryListLoadedCopyWith<$Res> implements $StoryListStateCo
   factory $StoryListLoadedCopyWith(StoryListLoaded value, $Res Function(StoryListLoaded) _then) = _$StoryListLoadedCopyWithImpl;
 @useResult
 $Res call({
- List<Story> stories
+ List<StorySummary> stories
 });
 
 
@@ -274,7 +274,7 @@ class _$StoryListLoadedCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? stories = null,}) {
   return _then(StoryListLoaded(
 null == stories ? _self._stories : stories // ignore: cast_nullable_to_non_nullable
-as List<Story>,
+as List<StorySummary>,
   ));
 }
 

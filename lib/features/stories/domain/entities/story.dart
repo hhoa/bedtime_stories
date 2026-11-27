@@ -332,6 +332,19 @@ sealed class StoryNode with _$StoryNode {
   }) = EndingNode;
 }
 
+/// What a story list or the sticker book shows of a story, in one language.
+/// Comes from the story index, so listing never loads the story itself.
+@freezed
+abstract class StorySummary with _$StorySummary {
+  const factory StorySummary({
+    required String id,
+    required StorySection section,
+    required String title,
+    required String coverAsset,
+    String? stickerAsset,
+  }) = _StorySummary;
+}
+
 @freezed
 abstract class Story with _$Story {
   const Story._();
@@ -476,6 +489,14 @@ abstract class Story with _$Story {
     }
     return null;
   }
+
+  StorySummary get summary => StorySummary(
+    id: id,
+    section: section,
+    title: title,
+    coverAsset: coverAsset,
+    stickerAsset: stickerAsset,
+  );
 
   /// Clips for a node's text. Must match `tool/gen_audio.py`:
   /// `<node>[_<option>][_p<i>].m4a`. `_p<i>` appears only when the text has

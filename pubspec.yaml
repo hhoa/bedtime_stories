@@ -104,5 +104,3 @@ flutter:
           weight: 400
         - asset: assets/fonts/BeVietnamPro-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/BeVietnamPro-Bold.ttf
-          weight: 700

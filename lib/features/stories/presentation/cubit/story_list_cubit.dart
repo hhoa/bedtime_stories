@@ -9,7 +9,8 @@ part 'story_list_cubit.freezed.dart';
 @freezed
 sealed class StoryListState with _$StoryListState {
   const factory StoryListState.loading() = StoryListLoading;
-  const factory StoryListState.loaded(List<Story> stories) = StoryListLoaded;
+  const factory StoryListState.loaded(List<StorySummary> stories) =
+      StoryListLoaded;
   const factory StoryListState.failure(String message) = StoryListFailure;
 }
 

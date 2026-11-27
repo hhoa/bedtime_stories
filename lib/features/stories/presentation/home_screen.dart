@@ -146,7 +146,7 @@ class _StoryList extends StatelessWidget {
 class _Grid extends StatelessWidget {
   const _Grid({required this.stories, required this.side});
 
-  final List<Story> stories;
+  final List<StorySummary> stories;
   final double side;
 
   /// Card part under the cover: padding + play badge row.

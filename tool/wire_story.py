@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
-"""Add a story to the app: its id in assets/stories/index.json and its asset
-folders in pubspec.yaml (Flutter lists folders one level at a time).
+"""Add a story to the app: its id and list entry in assets/stories/index.json
+and its asset folders in pubspec.yaml (Flutter lists folders one level at a
+time).
 
-Safe to re-run: adds only what is missing, keeps the order of index.json.
-images/layers/ is listed only when the story has that folder.
+index.json = {"stories": [ids in list order], "meta": {id: entry}}. The entry
+(section, title, cover, sticker, hotspots) is all the story lists and the
+sticker book show, so the app lists stories without loading any story.json.
+It is copied from story.json: re-run this after changing a story's title,
+section, cover or sticker, or adding / removing images/hotspots.json.
+
+Safe to re-run: adds only what is missing or out of date, keeps the order of
+index.json. images/layers/ is listed only when the story has that folder.
 
 Usage:
   python3 tool/wire_story.py <id>          # wire it
@@ -33,20 +40,52 @@ def folders(story_id: str) -> list[str]:
     return out
 
 
+def entry(story_id: str) -> dict:
+    """The story's index.json entry, from its story.json. Keep in sync with
+    AssetStoryRepository (reads it) and Story.stickerAsset (first ending)."""
+    folder = STORIES / story_id
+    story = json.loads((folder / 'story.json').read_text(encoding='utf-8'))
+    sticker = next((n.get('sticker') for n in story['nodes'] if n.get('type') == 'ending'), None)
+    return {
+        'section': story.get('section', 'behavior'),
+        'title': story['title'],
+        'cover': story['cover'],
+        'sticker': sticker,
+        'hotspots': (folder / 'images/hotspots.json').exists(),
+    }
+
+
+def read_index() -> dict:
+    return json.loads(INDEX.read_text(encoding='utf-8'))
+
+
+def index_state(story_id: str) -> str | None:
+    """'not listed', 'entry out of date', or None when index.json is right."""
+    data = read_index()
+    if story_id not in data['stories']:
+        return 'not listed'
+    if data.get('meta', {}).get(story_id) != entry(story_id):
+        return 'entry out of date'
+    return None
+
+
 def missing(story_id: str) -> tuple[bool, list[str]]:
-    """(id missing from index.json, folders missing from pubspec.yaml)."""
-    ids = json.loads(INDEX.read_text(encoding='utf-8'))['stories']
+    """(index.json needs this story: not listed or its entry is out of date,
+    folders missing from pubspec.yaml)."""
     listed = {line.strip().removeprefix('- ') for line in PUBSPEC.read_text().splitlines()}
-    return story_id not in ids, [f for f in folders(story_id) if f not in listed]
+    return index_state(story_id) is not None, [f for f in folders(story_id) if f not in listed]
 
 
 def wire(story_id: str) -> None:
     need_index, need_dirs = missing(story_id)
     if need_index:
-        data = json.loads(INDEX.read_text(encoding='utf-8'))
-        data['stories'].append(story_id)
-        INDEX.write_text(json.dumps(data, ensure_ascii=False) + '\n', encoding='utf-8')
-        print(f'index.json: added {story_id}')
+        data = read_index()
+        added = story_id not in data['stories']
+        if added:
+            data['stories'].append(story_id)
+        data.setdefault('meta', {})[story_id] = entry(story_id)
+        INDEX.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        print(f'index.json: {"added" if added else "updated"} {story_id}')
     if need_dirs:
         text = PUBSPEC.read_text()
         if ANCHOR not in text:
@@ -75,7 +114,7 @@ def main() -> int:
     if args.check:
         need_index, need_dirs = missing(args.story_id)
         if need_index:
-            print(f'index.json: {args.story_id} not listed')
+            print(f'index.json: {args.story_id} {index_state(args.story_id)}')
         for d in need_dirs:
             print(f'pubspec.yaml: {d} not listed')
         print('wired.' if not need_index and not need_dirs else 'not wired: run python3 tool/wire_story.py '
